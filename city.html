@@ -1,0 +1,1378 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>مدينة شركاء الفرسان</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+/* Layout: an isometric partner city on a night platform beside a scannable partner panel (stacks on phones). Single dark world by design. */
+:root{
+  --night:#06100B;
+  --surface:#0C1913;
+  --surface-2:#13241B;
+  --line:#21362B;
+  --ink:#E6EFE9;
+  --ink-2:#A9BDB1;
+  --ink-3:#7A9184;
+  --green:#3FB27A;
+  --gold:#D8B260;
+  --sky:#79B8E4;
+  --ended:#E07A6E;
+  --ok:#5FC08A;
+  --ok-wash:#123222;
+  --crit-wash:#3A1A18;
+  --display:"Readex Pro","IBM Plex Sans Arabic",system-ui,sans-serif;
+  --body:"IBM Plex Sans Arabic",system-ui,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,monospace;
+  --panel-w:390px;
+  color-scheme:dark;
+}
+
+.tools{display:flex;gap:8px;pointer-events:auto;margin-inline-start:auto}
+.tools button{background:rgba(12,25,19,.85);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:12.5px;cursor:pointer}
+.tools button:hover{border-color:var(--gold)}
+html.en .app{direction:ltr}
+html.en table.earn th,html.en table.earn td{text-align:left}
+html.en .lbl em{margin-left:6px;margin-right:0}
+html.en body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",var(--body)}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--night);color:var(--ink);font-family:var(--body);font-size:14.5px;line-height:1.6;overflow:hidden;-webkit-font-smoothing:antialiased}
+button,input{font-family:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:4px}
+.ltr{direction:ltr;unicode-bidi:isolate;font-family:var(--mono)}
+
+.app{display:grid;grid-template-columns:var(--panel-w) 1fr;height:100%;direction:rtl}
+
+.stage-wrap{position:relative;min-width:0;min-height:0;overflow:hidden;background:radial-gradient(ellipse at 50% 62%, #0F2A1D 0%, var(--night) 62%)}
+#stage{position:absolute;inset:0}
+#stage canvas{display:block;touch-action:none}
+.labels{position:absolute;inset:0;pointer-events:none;direction:ltr}
+.labels > div{left:0;top:0}
+.top{
+  position:absolute;inset:0 0 auto 0;z-index:5;pointer-events:none;
+  padding-block:calc(18px + env(safe-area-inset-top,0px)) 0;
+  padding-left:max(20px, env(safe-area-inset-left,0px));padding-right:20px;
+  display:flex;align-items:flex-start;gap:16px;flex-wrap:wrap;
+}
+.brand{display:flex;gap:12px;align-items:center;pointer-events:auto}
+.mark{width:40px;height:40px;border-radius:11px;flex:none;display:grid;place-items:center;
+  background:linear-gradient(160deg,#2C7F55,#0D3B25);box-shadow:0 0 0 1px #2E5A44, 0 0 24px -6px #3FB27A88}
+.mark svg{width:22px;height:22px}
+.brand h1{font-family:var(--display);font-weight:600;font-size:21px;margin:0;line-height:1.2;letter-spacing:-.2px}
+.brand p{margin:2px 0 0;font-size:12.5px;color:var(--ink-3)}
+.search{margin-inline-start:auto;position:relative;pointer-events:auto;width:min(300px,100%)}
+.search input{width:100%;background:#0C1913E6;border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:9px 16px;font-size:13.5px;backdrop-filter:blur(6px)}
+.search input::placeholder{color:var(--ink-3)}
+.results{position:absolute;inset-inline:0;top:calc(100% + 6px);background:var(--surface);border:1px solid var(--line);border-radius:12px;max-height:300px;overflow-y:auto;box-shadow:0 20px 40px -20px #000}
+.results button{display:flex;gap:10px;align-items:center;width:100%;background:none;border:0;border-bottom:1px solid var(--line);color:var(--ink);padding:9px 12px;text-align:right;cursor:pointer;font-size:13.5px}
+.results button:last-child{border-bottom:0}
+.results button:hover,.results button.active{background:var(--surface-2)}
+.results .k{margin-inline-start:auto;font-size:11.5px;color:var(--ink-3)}
+
+.legend{
+  position:absolute;z-index:5;bottom:calc(16px + env(safe-area-inset-bottom,0px));
+  left:max(16px, env(safe-area-inset-left,0px));
+  display:flex;gap:6px;flex-wrap:wrap;max-width:calc(100% - 32px);
+}
+.legend button{display:inline-flex;align-items:center;gap:7px;background:#0C1913D9;border:1px solid var(--line);color:var(--ink-2);border-radius:999px;padding:6px 12px;font-size:12.5px;cursor:pointer;backdrop-filter:blur(6px)}
+.legend button[aria-pressed="false"]{opacity:.45;text-decoration:line-through}
+.legend i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.legend .beacon{width:9px;height:9px;transform:rotate(45deg);background:var(--gold);border-radius:1px}
+.hint{position:absolute;z-index:5;bottom:calc(20px + env(safe-area-inset-bottom,0px));right:20px;font-size:11.5px;color:var(--ink-3);pointer-events:none}
+
+.tip{position:fixed;z-index:20;pointer-events:none;background:#0C1913F2;border:1px solid var(--line);border-radius:10px;padding:8px 12px;min-width:120px;transform:translate(-50%,calc(-100% - 16px));box-shadow:0 12px 30px -12px #000;direction:rtl}
+.tip b{display:block;font-weight:600;font-size:13.5px;white-space:nowrap}
+.tip span{display:block;font-size:12px;color:var(--green);white-space:nowrap}
+.tip span.warn{color:var(--gold)}
+.tip span.red{color:var(--ended)}
+
+.lbl{font-size:12px;font-weight:500;color:var(--ink);background:#06100BD9;border:1px solid var(--line);padding:3px 10px;border-radius:999px;white-space:nowrap;direction:rtl}
+.lbl em{font-style:normal;font-family:var(--mono);color:var(--ink-3);margin-inline-start:6px;font-size:11px}
+.lbl.cat{pointer-events:auto;cursor:pointer}
+.lbl.cat:hover{border-color:var(--green)}
+.lbl.hub{border-color:#6B5520;color:var(--gold);transform:translateY(-10px)}
+.lbl.air{border-color:#2B4A60;color:var(--sky);pointer-events:auto;cursor:pointer}
+
+/* panel */
+.panel{background:var(--surface);border-inline-end:1px solid var(--line);display:flex;flex-direction:column;min-height:0;min-width:0;z-index:6}
+.phead{display:flex;align-items:center;gap:10px;padding-block:calc(16px + env(safe-area-inset-top,0px)) 14px;padding-right:max(18px, env(safe-area-inset-right,0px));padding-left:18px;border-bottom:1px solid var(--line)}
+.phead h2{font-family:var(--display);font-size:16px;font-weight:600;margin:0}
+.back{background:var(--surface-2);border:1px solid var(--line);color:var(--ink-2);border-radius:8px;padding:5px 10px;font-size:12.5px;cursor:pointer}
+.back:hover{color:var(--ink);border-color:var(--green)}
+.pbody{overflow-y:auto;padding-block:16px 28px;padding-right:max(18px, env(safe-area-inset-right,0px));padding-left:18px;display:flex;flex-direction:column;gap:20px;min-height:0;flex:1}
+.pbody > *{flex-shrink:0}
+.pbody::-webkit-scrollbar{width:8px}.pbody::-webkit-scrollbar-thumb{background:var(--line);border-radius:4px}
+
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.kpi{background:var(--surface);padding:11px 12px}
+.kpi .v{font-family:var(--mono);font-size:20px;font-weight:600;font-variant-numeric:tabular-nums;line-height:1.2}
+.kpi .k{font-size:11.5px;color:var(--ink-3);margin-top:3px;line-height:1.35}
+
+.sec h3{font-family:var(--display);font-size:12.5px;font-weight:500;letter-spacing:.04em;color:var(--ink-3);margin:0 0 8px;display:flex;gap:8px;align-items:center}
+.sec h3 i{width:8px;height:8px;border-radius:2px;display:inline-block}
+.rows{display:flex;flex-direction:column}
+.row{display:flex;align-items:center;gap:10px;background:none;border:0;border-bottom:1px solid var(--line);color:var(--ink);padding:9px 2px;text-align:right;cursor:pointer;font-size:13.5px;width:100%}
+.row:last-child{border-bottom:0}
+.row:hover{background:var(--surface-2)}
+.row .code{font-size:11.5px;color:var(--ink-2);background:var(--surface-2);border:1px solid var(--line);border-radius:5px;padding:1px 6px;min-width:34px;text-align:center}
+.row .city{margin-inline-start:auto;font-size:12px;color:var(--ink-3)}
+.row .n{margin-inline-start:auto;font-family:var(--mono);font-size:12.5px;color:var(--ink-2)}
+.row .sw{width:10px;height:10px;border-radius:3px;flex:none}
+
+.chip{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;padding:2px 9px;border-radius:999px;border:1px solid var(--line);color:var(--ink-2);white-space:nowrap}
+.chip.sky{color:var(--sky);border-color:#2B4A60}
+.chip.gold,.chip.warn{color:var(--gold);border-color:#5C4A1E}
+.chip.ended{color:var(--ended);border-color:#5A2B26}
+
+.title-block h2{font-family:var(--display);font-size:24px;font-weight:600;margin:0;line-height:1.25}
+.title-block .en{font-size:13px;color:var(--ink-3);margin-top:2px}
+.title-block .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+
+.facts{margin:0;display:flex;flex-direction:column}
+.facts > div{display:grid;grid-template-columns:118px 1fr;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}
+.facts > div:last-child{border-bottom:0}
+.facts dt{font-size:12.5px;color:var(--ink-3)}
+.facts dd{margin:0;font-size:13.5px;min-width:0}
+.classes{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}
+.cls{font-family:var(--mono);font-size:12.5px;min-width:26px;text-align:center;padding:2px 6px;border-radius:5px;background:var(--surface-2);border:1px solid var(--line)}
+.cls.no{color:var(--ended);border-color:#5A2B26;background:var(--crit-wash)}
+
+.rate{font-size:15px;font-weight:500;background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.rate small{display:block;font-size:11.5px;color:var(--ink-3);font-weight:400}
+.cond{margin:0;padding-inline-start:18px;display:flex;flex-direction:column;gap:6px;font-size:13.5px}
+.note{font-size:12.5px;color:var(--ink-2);background:var(--surface-2);border-inline-start:2px solid var(--gold);border-radius:6px;padding:10px 12px}
+.note.red{border-inline-start-color:var(--ended)}
+.note strong{color:var(--ink);font-weight:600}
+
+.check{background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:14px}
+.check h4{margin:0 0 10px;font-family:var(--display);font-size:14px;font-weight:500}
+.check .inline{display:flex;gap:8px;flex-wrap:wrap}
+.check input[type="date"]{flex:1;min-width:150px;background:var(--surface);border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:8px 10px;font-family:var(--mono);font-size:13px}
+.btn{background:var(--green);color:#04130B;border:0;border-radius:8px;padding:8px 16px;font-weight:600;font-size:13px;cursor:pointer}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:none;color:var(--ink-2);border:1px solid var(--line);font-weight:500}
+.btn.ghost:hover{color:var(--ink);border-color:var(--green)}
+.res{margin-top:10px;font-size:13px;border-radius:8px;padding:9px 11px}
+.res.ok{background:var(--ok-wash);color:var(--ok)}
+.res.bad{background:var(--crit-wash);color:var(--ended)}
+.res b{font-family:var(--mono)}
+.copyline{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.copyline code{font-family:var(--mono);font-size:12.5px;background:var(--surface-2);border:1px solid var(--line);border-radius:6px;padding:3px 8px;direction:ltr;user-select:all}
+.copyline button{background:none;border:1px solid var(--line);color:var(--ink-2);border-radius:6px;padding:3px 9px;font-size:12px;cursor:pointer}
+
+.plist{display:flex;flex-direction:column;gap:10px}
+.pcard{border:1px solid var(--line);border-radius:10px;padding:11px 13px;background:var(--surface);text-align:right;color:var(--ink);cursor:pointer;width:100%;font-size:inherit}
+.pcard:hover{border-color:var(--green)}
+.pcard .h{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.pcard .nm{font-weight:600;font-size:14px}
+.pcard .r{font-size:12.5px;color:var(--ink-2);margin-top:4px}
+.off{font-size:13px;color:var(--ink-2);display:flex;flex-direction:column;gap:8px;min-width:0}
+.off h4{font-family:var(--display);font-size:13.5px;font-weight:600;color:var(--ink);margin:8px 0 0}
+.off p{margin:0}
+.off ul{margin:0;padding-inline-start:18px;display:flex;flex-direction:column;gap:4px}
+.off .tw{overflow-x:auto;border:1px solid var(--line);border-radius:8px}
+.off table{border-collapse:collapse;width:100%;font-size:12.5px}
+.off td{padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.off tr:first-child td{color:var(--ink);font-weight:600;background:var(--surface-2)}
+.off tr:last-child td{border-bottom:0}
+details.offwrap summary{cursor:pointer;font-family:var(--display);font-size:12.5px;font-weight:500;letter-spacing:.04em;color:var(--ink-3);margin-bottom:8px}
+details.offwrap summary:hover{color:var(--ink)}
+.srclink{font-size:12.5px;color:var(--green);text-decoration:none}
+.srclink:hover{text-decoration:underline}
+.earn{width:100%;border-collapse:collapse;font-size:13px}
+.earn td,.earn th{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right}
+.earn th{font-size:11.5px;color:var(--ink-3);font-weight:500}
+.earn td:first-child{font-family:var(--mono);direction:ltr;text-align:right}
+.logo-board{background:#fff;border-radius:12px;padding:10px 14px;display:inline-flex;align-items:center;justify-content:center;height:78px;min-width:120px;margin-bottom:12px}
+.logo-board img{max-height:56px;max-width:180px;display:block}
+.lg{width:58px;height:42px;background:#fff;border-radius:7px;display:grid;place-items:center;flex:none}
+.lg img{max-width:50px;max-height:32px;display:block}
+.lg.sm{width:44px;height:32px;border-radius:6px}.lg.sm img{max-width:38px;max-height:24px}
+.pcard{display:flex;gap:12px;align-items:center}
+.pcard .body{min-width:0;flex:1}
+.tip .tl{background:#fff;border-radius:6px;padding:4px 6px;display:inline-grid;place-items:center;margin-bottom:6px}
+.tip .tl img{max-height:30px;max-width:110px;display:block}
+.foot{font-size:11.5px;color:var(--ink-3);line-height:1.6;margin:0}
+
+@media (max-width:860px){
+  :root{--panel-w:100%}
+  .app{grid-template-columns:1fr;grid-template-rows:57% 43%}
+  .stage-wrap{grid-row:1}
+  .panel{grid-row:2;border-inline-end:0;border-top:1px solid var(--line)}
+  .phead{padding-block:12px}
+  .top{padding-right:16px;padding-left:max(16px, env(safe-area-inset-left,0px));gap:10px}
+  .brand h1{font-size:17px}
+  .brand p{display:none}
+  .mark{width:34px;height:34px}
+  .search{margin-inline-start:0;width:100%}
+  .hint{display:none}
+  .legend{bottom:10px}
+  .legend button{padding:4px 9px;font-size:11.5px}
+  .lbl{font-size:10.5px;padding:2px 7px}
+}
+</style>
+
+<div class="app">
+  <aside class="panel" aria-label="تفاصيل الشركاء">
+    <div class="phead">
+      <button class="back" id="back" type="button" hidden>النظرة العامة</button>
+      <h2 id="ptitle">المدينة</h2>
+    </div>
+    <div class="pbody" id="pbody"></div>
+  </aside>
+
+  <section class="stage-wrap" aria-label="مدينة الشركاء التفاعلية">
+    <div id="stage"></div>
+    <div class="top">
+      <div class="brand">
+        <div class="mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#E6EFE9" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M3 20h18M5 20V11l4-2v11M9 20V6l5-2v16M14 20V9l5 2v9"/></svg>
+        </div>
+        <div>
+          <h1>مدينة شركاء الفرسان</h1>
+          <p>المطار في الوسط لشركاء الطيران · الأحياء حوله للشركاء التجاريين</p>
+        </div>
+      </div>
+      <div class="search">
+        <input type="text" id="q" placeholder="ابحث عن شريك… مثال: KL · ساب · روتانا" autocomplete="off" aria-label="بحث عن شريك">
+        <div class="results" id="results" hidden></div>
+      </div>
+    </div>
+    <div class="legend" id="legend">
+      <button type="button" data-g="sky" aria-pressed="true"><i style="background:var(--sky)"></i>سكاي تيم</button>
+      <button type="button" data-g="bilateral" aria-pressed="true"><i style="background:var(--gold)"></i>شراكة مباشرة</button>
+      <button type="button" data-g="ended" aria-pressed="true"><i style="background:var(--ended)"></i>منتهية</button>
+      <button type="button" data-g="commercial" aria-pressed="true"><i style="background:var(--green)"></i>تجاريون</button>
+      <button type="button" data-g="flagOnly" aria-pressed="false"><span class="beacon"></span>شروط خاصة فقط</button>
+    </div>
+    <div class="hint">اسحب للتدوير · مرّر للتكبير · اضغط على أي مبنى</div>
+  </section>
+</div>
+<div class="tip" id="tip" hidden></div>
+<input type="file" id="importFile" accept=".json,.csv" hidden>
+
+<script src="city-comm1.js"></script>
+<script src="city-comm2.js"></script>
+<script src="city-logos1.js"></script>
+<script src="city-logos2.js"></script>
+<script type="importmap">
+{"imports":{
+  "three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+}}
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {CSS2DRenderer, CSS2DObject} from 'three/addons/renderers/CSS2DRenderer.js';
+import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
+import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
+import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
+import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+
+
+const QS = new URLSearchParams(location.search);
+const lsGet = k => { try { return localStorage.getItem(k); } catch(e){ return null; } };
+const EN = (QS.get('lang') || lsGet('city-lang') || 'ar') === 'en';
+const T = (a, e) => EN ? e : a;
+const LITE = QS.get('lite') === '1' || (QS.get('lite') !== '0' && (lsGet('city-lite') === '1' || (lsGet('city-lite') === null && ((navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 4 || matchMedia('(pointer:coarse)').matches))));
+document.documentElement.lang = EN ? 'en' : 'ar';
+document.documentElement.dir = EN ? 'ltr' : 'rtl';
+if (EN) document.documentElement.classList.add('en');
+
+/* ================= DATA ================= */
+const AIRLINES = [
+  {c:'AF', ar:'إير فرانس', en:'Air France', city:'باريس', iata:'CDG', lat:49.01, lon:2.55, g:'sky', award:'X/O'},
+  {c:'KL', ar:'كيه إل إم', en:'KLM Royal Dutch Airlines', city:'أمستردام', iata:'AMS', lat:52.31, lon:4.76, g:'sky', award:'X/O'},
+  {c:'DL', ar:'دلتا', en:'Delta Air Lines', city:'أتلانتا', iata:'ATL', lat:33.64, lon:-84.43, g:'sky', award:'N/O/R'},
+  {c:'VS', ar:'فيرجن أتلانتيك', en:'Virgin Atlantic', city:'لندن', iata:'LHR', lat:51.47, lon:-0.45, g:'sky', award:'A/G'},
+  {c:'AM', ar:'إيروميكسيكو', en:'Aeroméxico', city:'مكسيكو سيتي', iata:'MEX', lat:19.44, lon:-99.07, g:'sky', award:'X/O'},
+  {c:'AR', ar:'الخطوط الأرجنتينية', en:'Aerolíneas Argentinas', city:'بوينس آيرس', iata:'EZE', lat:-34.82, lon:-58.54, g:'sky', award:'T/U/P'},
+  {c:'UX', ar:'إير يوروبا', en:'Air Europa', city:'مدريد', iata:'MAD', lat:40.49, lon:-3.57, g:'sky', award:'X/O'},
+  {c:'SK', ar:'الخطوط الإسكندنافية', en:'SAS', city:'كوبنهاغن', iata:'CPH', lat:55.62, lon:12.65, g:'sky', award:'X/O'},
+  {c:'RO', ar:'تاروم', en:'TAROM', city:'بوخارست', iata:'OTP', lat:44.57, lon:26.10, g:'sky', award:'X/O'},
+  {c:'ME', ar:'طيران الشرق الأوسط', en:'Middle East Airlines', city:'بيروت', iata:'BEY', lat:33.82, lon:35.49, g:'sky', award:'X/R'},
+  {c:'KQ', ar:'الخطوط الكينية', en:'Kenya Airways', city:'نيروبي', iata:'NBO', lat:-1.32, lon:36.93, g:'sky', award:'X/O'},
+  {c:'KE', ar:'الخطوط الكورية', en:'Korean Air', city:'سيول', iata:'ICN', lat:37.46, lon:126.44, g:'sky', award:'X/O'},
+  {c:'CI', ar:'تشاينا إيرلاينز', en:'China Airlines', city:'تايبيه', iata:'TPE', lat:25.08, lon:121.23, g:'sky', award:'S/O/E'},
+  {c:'MU', ar:'تشاينا إيسترن', en:'China Eastern', city:'شنغهاي', iata:'PVG', lat:31.14, lon:121.81, g:'sky', award:'X/O/A'},
+  {c:'MF', ar:'شيامن إير', en:'XiamenAir', city:'شيامن', iata:'XMN', lat:24.54, lon:118.13, g:'sky', award:'X/O/A'},
+  {c:'VN', ar:'الخطوط الفيتنامية', en:'Vietnam Airlines', city:'هانوي', iata:'HAN', lat:21.22, lon:105.81, g:'sky', award:'X/O'},
+  {c:'GA', ar:'جارودا الإندونيسية', en:'Garuda Indonesia', city:'جاكرتا', iata:'CGK', lat:-6.13, lon:106.66, g:'sky', award:'X/O'},
+  {c:'EY', ar:'الاتحاد للطيران', en:'Etihad Airways', city:'أبوظبي', iata:'AUH', lat:24.43, lon:54.65, g:'bilateral', award:'N/I', logo:'Etihad',
+    noEarn:['P','S','X','N','I','O'],
+    notes:[]},
+  {c:'F3', ar:'طيران أديل', en:'flyadeal', city:'الرياض', iata:'RUH', lat:24.96, lon:46.70, g:'bilateral', logo:'flyadeal-logo-156x121', noRetro:true,
+    notes:['أجرة Fly لا تكسب أميالاً.','مزايا فئات الفرسان لا تنطبق على رحلات F3.']},
+  {c:'AZ', ar:'إيتا إيرويز', en:'ITA Airways', city:'روما', iata:'FCO', lat:41.80, lon:12.25, g:'ended', ended:'2025-11-15',
+    noEarn:['O','F','R','G'],
+    notes:['الدرجة السياحية الممتازة: A · P · U.','قائمتا استبعاد: O · F · R · G لا تكسب، وF السياحية وZ الأعمال لا تُحجز ولا تكسب.']},
+  {c:'CZ', ar:'الصينية الجنوبية', en:'China Southern', city:'قوانغتشو', iata:'CAN', lat:23.39, lon:113.30, g:'ended', ended:'2026-01-01',
+    notes:['W بنسبة 110% وS بنسبة 100% مدرجتان تحت السياحية في الصفحة الحالية، لا تحت «Premier Economy».']}
+];
+
+const GROUP_META = {
+  sky:{label:'سكاي تيم', chip:'sky', color:0x79B8E4},
+  bilateral:{label:'شراكة مباشرة', chip:'gold', color:0xD8B260},
+  ended:{label:'شراكة منتهية', chip:'ended', color:0xE07A6E}
+};
+
+// Commercial partners — subset taken from the team reference; blank = not in this version, never inferred
+let COMM = (window.CC || []).slice();
+const LOGOS = Object.assign({}, ...(window.CL || []));
+
+const AIRDET = {"flyadeal-logo-156x121": {"src": "https://www.saudia.com/ar-EG/alfursan-information/partners/other-carriers/flyadeal", "d": [{"h": "مشوار الألف ميل بدأ مع طيران أديل"}, {"p": "الآن أصبح بإمكانك اكتساب واستبدال أميال الفرسان على رحلات طيران أديل، بكل سهولة!"}, {"p": "اضف أميالك بخطوات بسيطة، واستمتع برحلات تخلّد لحظاتك وتكون دائمًا أقرب لمكافآت تبقى معاك."}, {"p": "بأميال مكافآت أكثر ومزايا حصريّة، لتعيش ألف لحظة وذكرى تبدأها برحلة على طيران أديل، وتستمتع بـ:"}, {"h": "اكتساب الأميال مع طيران أديل"}, {"li": ["يمكنك اكتساب أميال الفرسان عند السفر على رحلات طيران أديل.", "تُمنح الأميال بناءً على فئة السفر المختارة (Fly+ وFlyMax) وذلك عن طريق المسافة المقطوعة."]}, {"h": "استبدال الأميال"}, {"li": ["استبدل أميالك على أي مقعد متاح بدون قيود أو سعة محدودة.", "يمكنك استبدال القيمة الكاملة لرحلتك بما في ذلك الضرائب والرسوم.", "يتم استبدال أميال الفرسان عن طريق موقع طيران أديل مما يتيح تجربة حجز أسهل وأكثر سلاسة."]}, {"h": "يمكنك اكتساب واستبدال أميال مكافآت الفرسان بناءً على فئة الحجز والمسافة المقطوعة، وفق الجدول التالي:"}, {"table": [["معدّل الأميال المكتسبة(حسب المسافة المقطوعة)", "اكتساب الأميال", "استبدال الأميال", "الفئة"], ["-", "لا يوجد", "نعم", "Fly"], ["60%", "نعم", "نعم", "Fly+"], ["100%", "نعم", "نعم", "FlyMax"]]}, {"h": "إضافة الأميال"}, {"li": ["يمكنك إضافة رقم عضويتك في الفرسان أثناء الحجز لضمان إضافة الأميال بشكل صحيح.", "سيتم إضافة الأميال المكتسبة من رحلات طيران أديل إلى حسابك في برنامج الفرسان تلقائيًا عن طريق إضافة رقم عضويتك وسيتم إضاقة الأميال المكتسبة.", "يمكنك أيضًا المطالبة بالأميال المفقودة بأثر رجعي خلال 6 أشهر من تاريخ السفر."]}, {"p": "انطلق وابدأ مشوارك مع الفرسان وطيران أديل!"}, {"h": "الأسئلة الشائعة"}, {"p": "هل يمكنني اكتساب الأميال عند السفر مع طيران أديل؟"}, {"p": "نعم، كعضو في برنامج الفرسان يمكنك اكتساب أميال المكافآت عند السفر على رحلات طيران أديل. يُرجى التأكد من إدخال رقم عضويتك في البرنامج أثناء الحجز. سيتم منح أميال رصيد المستوى خلال الفترة الترويجية من 23 يونيو 2025 وحتى 30 يونيو 2026، وإذا لم تكن عضوًا يمكنك التسجيل في البرنامج."}, {"p": "هل يمكنني استبدال أميال مكافآت الفرسان لحجز رحلات طيران أديل؟"}, {"p": "نعم، لعدد غير محدود من المقاعد، مكنك حجز رحلتك على طيران أديل باستخدام أميال المكافآت في أي وقت وفي أي يوم. لا توجد تواريخ محجوبة – جميع الأيام والمواسم مؤهلة للحجز. إن كان المقعد متاح للبيع، يمكنك حجزه باستخدام أميال مكافآت."}, {"p": "هل يمكنني الاستفادة من مزايا العضوية الفضية والذهبية لبرنامج الفرسان على رحلات طيران أديل؟"}, {"p": "لا، لا يمكن الاستفادة من مزايا العضوية الفضية أو الذهبية لبرنامج الفرسان مثل: ● دخول صالات الانتظار. ● أولوية إنهاء إجراءات السفر. ● الوزن الإضافي للأمتعة. ● أولوية الصعود إلى الطائرة."}, {"p": "هل يمكنني الحصول على أميال مكافآت الفرسان لحجز تم قبل إعلان الشراكة، ولكنه لرحلة مستقبلية؟"}, {"p": "لا، هذه الخدمة متاحة فقط للحجوزات التي يتم إصدارها في أو بعد تاريخ إعلان الشراكة: يوم الاثنين، 23 يونيو 2025."}, {"h": "الشروط والأحكام"}, {"p": "المزايا"}, {"li": ["يمكنك استبدال واكتساب أميال مكافآت الفرسان على جميع رحلات طيران أديل.", "عدد غير محدود للمقاعد، مكنك حجز رحلتك على طيران أديل باستخدام أميال المكافآت في أي وقت وفي أي يوم. لا توجد تواريخ محجوبة – جميع الأيام والمواسم مؤهلة للحجز. إن كان المقعد متاح للبيع، يمكنك حجزه باستخدام أميال مكافآت.", "يمكنك استبدال أميال مكافآت عند حجز رحلتك على طيران أديل ولا تشمل الإضافات مثل اختيار المقاعد، الوجبات، الأمتعة، وغيرها. يمكن إضافة هذه الخدمات والدفع باستخدام وسائل الدفع المتاحة من خلال \"إدارة حجزي\" بعد الحجز.", "يمكن استبدال التكلفة الكاملة لرحلة طيران أديل، بما في ذلك الرسوم والضرائب المطبقة، باستخدام أميال المكافآت.", "مزايا الفئات الخاصة ببرنامج الفرسان (مثل أولوية تسجيل الوصول، الدخول إلى صالات الانتظار، الوزن الإضافي للأمتعة) غير متوفرة على رحلات طيران أديل، ولا يوجد تعويضات لعدم توفر مزايا فئات برنامج الفرسان."]}, {"p": "الأهلية"}, {"li": ["يحق لأعضاء برنامج الفرسان اكتساب أو استبدال أميال المكافآت على رحلات طيران أديل ابتداءً من الحجوزات التي يتم إصدارها اعتبارًا من تاريخ إعلان الشراكة يوم الإثنين الموافق 23 يونيو 2025.", "يمكن لغير الأعضاء إنشاء حساب في برنامج الفرسان وتقديم طلب اكتساب أميال المكافآت ابتداءً من الحجوزات التي يتم إصدارها اعتبارًا من تاريخ إعلان الشراكة يوم الإثنين الموافق 23 يونيو 2025 وخلال 6 أشهر من تاريخ السفر مع إرفاق المستندات الداعمة مثل بطاقات الصعود الأصلية وتذاكر السفر."]}, {"p": "اكتساب الأميال"}, {"li": ["يتم اكتساب أميال المكافآت بناءً على مسافة الرحلة والفئة التي تم حجزها على طيران أديل: فلاي ماكس يحصل على 80٪ من أميال المكافآت حسب المسافة المقطوعة. فلاي+ يحصل على 60٪ من أميال المكافآت حسب المسافة المقطوعة. فلاي غير مؤهل لكسب أميال المكافآت.", "يتم اكتساب الأميال فقط على الرحلات المجدولة والمُنفذة من قبل طيران أديل.", "سيتم منح رصيد المستوى خلال الفترة الترويجية التي تمتد لثلاثة أشهر، من 23 يونيو 2025 حتى 30 سبتمبر 2025."]}, {"p": "استبدال أميال المكافآت"}, {"li": ["يمكن لأعضاء الفرسان استبدال أميال المكافآت للسفر على أي من رحلات طيران أديل المجدولة، لعدد غير محدود من المقاعد.", "عند استبدال أميال المكافآت يجب أن يكون لدى العضو ما يكفي من أميال متوفرة في حسابهم حتى يستبدلوا أميالهم لرحلة على طيران أديل. لا يُسمح بالدفع الجزئي باستخدام أميال المكافآت.", "تخضع جميع الحجوزات المستبدلة بأميال المكافآت لشروط النقل العامة لطيران أديل.", "يتم احتساب قيمة الاستبدال بناءً على أسعار التذاكر لدى طيران أديل وقت الحجز.", "يمكن استبدال أميال المكافآت على الرحلات المجدولة فقط.", "يمكن استبدال التكلفة الكاملة لرحلات طيران أديل، بما في ذلك الرسوم والضرائب المطبقة، باستخدام أميال المكافآت .", "لا يمكن اكتساب أميال المكافآت مقابل الرحلات المدفوعة بأميال المكافآت .", "يجوز للأعضاء استبدال الرحلات لأنفسهم أو لأي طرف آخر."]}, {"p": "المطالبة بأميال مكافآت الفرسان الغير مسجلة"}, {"li": ["يجب تقديم طلبات استرجاع أميال المكافآت المفقودة عبر موقع الفرسان [الرابط] خلال 6 أشهر من تاريخ الرحلة، اعتبارًا من تاريخ إعلان الشراكة يوم الإثنين الموافق 23 يونيو 2025.", "يُشترط إرفاق مستندات داعمة مثل بطاقة الصعود الأصلية وتذكرة السفر.", "يكون اكتساب أميال المكافآت المفقودة، خاضع للتحقق من قبل فريقي الفرسان وطيران أديل."]}, {"p": "اضطرابات الرحلات"}, {"li": ["في حال حدوث تأخيرات أو إلغاءات أو رفض صعود، سيحصل حامل تذكرة أميال مكافآت الفرسان على نفس الدعم وإعادة الحجز الذي يحصل عليه المسافر الذي دفع ثمن التذكرة.", "في حال تأثر الرحلة، يمكن للعضو التقدم بطلب استرداد أميال المكافآت من خلال بوابة الفرسان، ويخضع الطلب للتحقق من قبل فريقي الفرسان وطيران أديل.", "يتم احتساب أميال المكافآت على الرحلات التي تم السفر عليها."]}, {"p": "الخصوصية"}, {"li": ["تُستخدم بيانات الأعضاء فقط لغرض تنفيذ الخدمات المطلوبة من قبل العضو.", "يتم التعامل مع جميع البيانات الشخصية وفقًا لقوانين حماية البيانات.", "لن يتم بيع أو مشاركة بيانات الأعضاء مع أي أطراف خارجية إلا للمتطلبات التشغيلية الضرورية."]}]}, "Skyteam": {"src": "https://www.saudia.com/ar-EG/earn-and-redeem/program-partners/skyteam-partners", "d": [{"h": "السفر على شركاء تحالف سكاي تيم"}, {"p": "اكتسب أميال تبقى معاك، وعيش تجربة سفر ممتعة مع شركاء تحالف سكاي تيم."}, {"p": "تمتع بمزايا وترقيات حصرية منها الحصول على \"تذاكر مكافأة\"، ودخول شبكة واسعة من الصالات حول العالم، بما في ذلك صالات الفرسان، لتستمتع براحة وفخامة لا تُضاهى."}, {"p": "حلّق مع تحالف سكاي تيم الذي يضم 19 شركة طيران تربطك بأكثر من 1,150 وجهة حول العالم عبر أكثر من 14,500 رحلة يومية، لخدمة 730 مليون مسافر سنوياً."}, {"li": ["الخطوط الجوية الأرجنتينيةالرائد في أمريكا الجنوبية وعضو في تحالف سكاي تيم العالمي منذ عام 2012.معرفة المزيد navigate_next", "أيرومكسيكوشركة طيران عالمية ومؤسسة عضو في تحالف سكاي تيم، وتشغل 600 رحلة ركاب مجدولة يوميًا.معرفة المزيد navigate_next", "أير يوروباشركة طيران رائدة مملوكة لإسبانيا بين شركات الطيران الحديثة في أوروبا، وتقدم أساطيل متطورة وخدمة ممتازة.معرفة المزيد navigate_next", "أير فرانسشركة نقل رئيسية تروج لفرنسا وتبرز مكانتها حول العالم منذ عام 1933.معرفة المزيد navigate_next"]}, {"li": ["طيران الصينأكبر شركة طيران في تايوان وإحدى شركات الطيران الرائدة في آسيا منذ عام 1959، ومقرها مطار تاويوان الدولي.معرفة المزيد navigate_next", "الخطوط الجوية الصينية الشرقيةإحدى كبرى ثلاث شركات طيران في الصين، وتشغل أسطولاً حديثًا يُعد من بين الأصغر سنًا بين شركات الطيران العالمية الكبرى.معرفة المزيد navigate_next", "دلتا أيرلاينزعضو مؤسس في تحالف سكاي تيم العالمي ورائد في السفر المحلي والدولي.معرفة المزيد navigate_next", "جارودا إندونيسياشركة الطيران الوطنية في إندونيسيا، وتربط بسلاسة أكثر من 60 وجهة حول العالم.معرفة المزيد navigate_next"]}, {"li": ["الخطوط الملكية الهولنديةأقدم شركة طيران في العالم تعمل تحت اسمها الأصلي، ورائدة في التركيز على العملاء والكفاءة والاستدامة.معرفة المزيد navigate_next", "الخطوط الكينيةشركة الطيران الوطنية في كينيا وأفضل شركة طيران أفريقية، تخدم أكثر من 53 وجهة عالميًا مع خدمة استثنائية.معرفة المزيد navigate_next", "الخطوط الكوريةعضو مؤسس في تحالف سكاي تيم، يربط 119 وجهة بأسطول يضم 140 طائرة، ومقره مطار إنتشون في سيول.معرفة المزيد navigate_next", "خطوط الشرق الأوسطتقدم خدمات فاخرة على الأرض وفي الجو، وتعكس الثقافة اللبنانية والضيافة المشهورة عالميًا.معرفة المزيد navigate_next"]}, {"li": ["الخطوط الجوية الإسكندنافيةشركة الطيران الرائدة في اسكندنافيا، تربط أكثر من 130 وجهة، وتركز على الاستدامة والرعاية والمسؤولية.معرفة المزيد navigate_next", "طيران تارومشركة النقل الجوي الروماني تخدم أكثر من 50 وجهة، وانضمت إلى تحالف سكاي تيم في عام 2010، وتركز على الاستدامة والابتكار.معرفة المزيد navigate_next", "الخطوط الفيتناميةتُشغّل الخطوط الجوية الفيتنامية أسطولًا حديثًا من 70 طائرة، وتربط 53 وجهة بخدمة متميزة.معرفة المزيد navigate_next", "فيرجن اتلانتكتأسست فيرجن أتلانتيك عام 1984، وهي رائدة في الابتكار والاستدامة وخدمة العملاء، وتهدف إلى صفر انبعاثات.معرفة المزيد navigate_next"]}, {"li": ["خطوط زيامن الجويةتأسست خطوط شيامن الجوية عام 1984، وتشغل أكثر من 150 طائرة حديثة، وتخدم وجهات عالمية وتعزز الاستدامة.معرفة المزيد navigate_next"]}]}, "Etihad": {"src": "https://www.saudia.com/ar-EG/alfursan-information/partners/other-carriers/alfursan-etihad-airways", "d": [{"h": "سافر مع الاتحاد للطيران"}, {"p": "بإمكان أعضاء برنامج الفرسان الآن اكتساب أميال المكافآت وأميال مستوى العضوية واستبدالها مع شريكنا الاتحاد للطيران. يتم تشغيل رحلات طيران الاتحاد من مطار أبوظبي الدولي بالإمارات العربية المتحدة. رحلات طيران الاتحاد تصل إلى العديد من الوجهات الدولية في الشرق الأوسط وإفريقيا وأوروبا وآسيا وأستراليا وأمريكا الشمالية."}, {"h": "اكتساب الأميال"}, {"p": "الدرجة الأولى"}, {"table": [["درجة الحجز", "الأميال الأساسية المكتسبة"], ["F, A", "275%"]]}, {"p": "درجة الأعمال"}, {"table": [["درجة الحجز", "الأميال الأساسية المكتسبة"], ["J", "200%"], ["C , D", "175%"], ["W, Z", "130%"]]}, {"p": "الدرجة السياحية"}, {"table": [["درجة الحجز", "الأميال الأساسية المكتسبة"], ["Y, B", "100%"], ["H, K, M, Q", "75%"], ["L, V, U, E, G", "50%"], ["T", "25%"]]}, {"table": [["Y, B", "100%"], ["H, K, M, Q", "75%"], ["L, V, U, E, G", "50%"], ["T", "25%"]]}, {"p": "درجات غير مؤهلة لكسب أميال «الفرسان»"}, {"table": [["درجة الحجز"], ["P, S, X, N, I, O"]]}, {"h": "حاسبة استبدال الأميال"}, {"h": "الأسئلة الشائعة"}, {"p": "هل يمكن لأعضاء الفرسان استبدال الأميال بتذاكر مجانية مع الاتحاد للطيران؟"}, {"p": "نعم، يمكن لأعضاء الفرسان استبدال أميال المكافآت بتذاكر مجانية مع الاتحاد للطيران، مما يمنحهم خيارات سفر أوسع."}, {"p": "كيف يمكنني معرفة عدد الأميال المطلوبة لإصدار تذاكر المكافآت لشركاء الطيران؟"}, {"p": "يمكنك الاطلاع على جدول استبدال أميال لشركاء الطيران للرحلات الدولية من وإلى المملكة العربية السعودية."}, {"p": "هل يمكنني معرفة عدد الأميال المطلوبة لأي وجهة؟"}, {"p": "نعم، يمكنك استخدام حاسبة الأميال / جدول تذاكر المكافآت لمعرفة عدد الأميال المطلوبة لأي وجهة."}, {"p": "كيف يمكنني استبدال أميالي على الاتحاد للطيران؟"}, {"p": "إذا كنت ترغب في استبدال أميالك على الاتحاد للطيران، يرجى التواصل مع مركز عناية الفرسان."}, {"p": "كيف يمكنني التواصل مع مركز عناية الفرسان؟"}, {"p": "يمكنك التواصل معنا عبر الأرقام التالية: من داخل المملكة: 920022222 من خارج المملكة: +966126861010"}, {"h": "الشروط والأحكام"}, {"li": ["الشروط والأحكام العامة: تبدأ هذه الشراكة بتاريخ 28 مارس 2021. لايمكن اكتساب أميال مكافآت الفرسان على رحلات الطيران التي يتم التسويق لها من قبل الاتحاد ويتم تشغيلها من قبل شركة طيران أخرى غير \"السعودية\" أو الاتحاد للطيران. لايمكن اكتساب أميال المكافآت نظير رحلات الطيران الخاصة.الدرجات التالية غير مؤهلة لإكتساب أميال المكافآت: S، X، N، I، O يمكن المطالبة بأميال الفرسان المفقودة خلال فترة أقصاها ستة أشهر من تاريخ السفر لا تنطبق مزايا النخبة على هذه الشراكة. تُطبق الشروط والأحكام الخاصة ببرنامج الفرسان.", "للمزيد من المعلومات:للمزيد من المعلومات حول استبدال الأميال، تواصل معنا : رقم الهاتف: من داخل المملكة العربية السعودية: 920022222 ن خارج المملكة العربية السعودية: ‎+966126861010"]}]}};
+Object.assign(AIRLINES.find(a => a.c === 'EY'), {
+  earn:[['F, A','275%'],['J','200%'],['C, D','175%'],['W, Z','130%'],['Y, B','100%'],['H, K, M, Q','75%'],['L, V, U, E, G','50%'],['T','25%']],
+  notes:['لا أميال على رحلات الاتحاد التي تشغّلها شركة غير السعودية أو الاتحاد، ولا تنطبق مزايا النخبة على هذه الشراكة.','المطالبة بالأميال المفقودة خلال 6 أشهر من تاريخ السفر. بدأت الشراكة في 28 مارس 2021.'],
+  src: AIRDET['Etihad'].src, d: AIRDET['Etihad'].d
+});
+Object.assign(AIRLINES.find(a => a.c === 'F3'), {
+  noRetro:false, noAmadeus:true,
+  earnHead:['فئة الأجرة','الكسب'],
+  earn:[['Fly','لا يكسب (قابل للاستبدال)'],['Fly+','60% من المسافة'],['FlyMax','100% من المسافة']],
+  notes:['مزايا العضوية الفضية والذهبية لا تنطبق على رحلات طيران أديل: الصالات والأولوية والوزن الإضافي.','رصيد المستوى مُنح ترويجياً من 23 يونيو 2025 حتى 30 يونيو 2026 فقط.','الاستبدال من موقع طيران أديل على أي مقعد متاح، بلا تواريخ محجوبة.','المطالبة بالأميال المفقودة خلال 6 أشهر من تاريخ السفر.'],
+  src: AIRDET['flyadeal-logo-156x121'].src, d: AIRDET['flyadeal-logo-156x121'].d
+});
+AIRLINES.filter(a => a.g === 'sky').forEach(a => { a.src = AIRDET['Skyteam'].src; });
+
+const COMM_TOTAL = COMM.length;
+const CATEN = {"المالية والبنوك": "Financial", "تأجير السيارات": "Car rental", "الفنادق": "Hotels", "التسوق": "Retail", "السفر": "Travel", "الخدمات": "Services", "التأمين": "Insurance", "الاتصالات": "Telecom", "الأعمال الخيرية": "Charity", "أخرى": "Other"};
+const FLAGEN = {"حد أدنى": "Minimum", "شروط خاصة": "Special terms", "تنبيه": "Note", "يُخلط بينهما": "Easily confused", "حد أقصى": "Cap", "حد أدنى وأقصى": "Min and max"};
+const AIRCITY = {"AF": "Paris", "KL": "Amsterdam", "DL": "Atlanta", "VS": "London", "AM": "Mexico City", "AR": "Buenos Aires", "UX": "Madrid", "SK": "Copenhagen", "RO": "Bucharest", "ME": "Beirut", "KQ": "Nairobi", "KE": "Seoul", "CI": "Taipei", "MU": "Shanghai", "MF": "Xiamen", "VN": "Hanoi", "GA": "Jakarta", "EY": "Abu Dhabi", "F3": "Riyadh", "AZ": "Rome", "CZ": "Guangzhou"};
+const AIRNOTES = {"EY": ["No miles on Etihad flights operated by a carrier other than Saudia or Etihad, and elite benefits do not apply to this partnership.", "Missing miles can be claimed within 6 months of the travel date. The partnership started on 28 March 2021."], "F3": ["Silver and Gold membership benefits do not apply on flyadeal flights: lounges, priority and extra baggage.", "Tier credit was granted as a promotion from 23 June 2025 to 30 June 2026 only.", "Redemption is on the flyadeal website on any available seat, with no blackout dates.", "Missing miles can be claimed within 6 months of the travel date."], "AZ": ["Premium Economy: A, P, U.", "Two exclusion lists: O, F, R, G do not earn, and economy F and business Z can neither be booked nor earn."], "CZ": ["W at 110% and S at 100% are listed under Economy on the current page, not under \"Premium Economy\"."]};
+const AIR_ED = {"F3": [{"h": "Now you can easily earn and redeem AlFursan Miles onboard flyadeal!"}, {"p": "Add your Miles in simple steps and create memories that last ForLife."}, {"h": "Earn more Miles, unlock exclusive benefits, and enjoy:"}, {"h": "Reward Miles"}, {"li": ["Exclusive benefits", "Additional seats", "More destinations"]}, {"table": [["How to Earn Miles with flyadeal"], ["You can earn AlFursan Miles when flying with flyadeal."], ["Miles are awarded based on the fare class selected (Fly+ or FlyMax) and the distance traveled."], ["How to Redeem Your Miles"], ["Redeem your Miles for any available seat with no restrictions or capacity limitations."], ["You can redeem the full value of your flight, including taxes and fees."], ["Fare", "Redeeming Miles", "Earning Miles", "Average of earned Miles (based on distance traveled)"], ["Fly", "Yes", "No", "-"], ["Fly+", "Yes", "Yes", "60%"], ["FlyMax", "Yes", "Yes", "100%"], ["Adding Miles"], ["You can add your AlFursan membership number during booking to ensure Miles are credited correctly."], ["Miles earned from flyadeal flights will be automatically credited to your AlFursan account by entering your membership number."], ["You can also claim missing Miles retroactively within 6 months of the travel date."]]}, {"h": "Embark on your journey with AlFursan and flyadeal today!"}, {"h": "Frequently asked questions"}, {"li": ["View all FAQs", "chevron_right", "Can I earn Miles when flying with flyadeal?"]}, {"li": ["Yes, as an AlFursan Program member, you can earn Reward Miles when flying onboard flyadeal. Please make sure to enter your AlFursan membership number during booking.", "Tier Miles will be credited during the offer period from 23 June 2025 to 30 June 2026. If you’re not a member yet, kindly register here"]}, {"h": "Can I redeem my AlFursan Reward Miles to book flyadeal flights?"}, {"li": ["Can I benefit from the perks of AlFursan Silver and Gold Tiers onboard flyadeal?", "Can I receive AlFursan Reward Miles on a booking made before the partnership announcement, for a flight scheduled after the launch date?"]}], "sky": [{"p": "SkyTeam connects millions globally, offering priority services, seamless transfers, and a responsible travel experience."}, {"h": "Travel on SkyTeam Partners"}, {"p": "Indulge in an elevated travel experience with SkyTeam partners and earn Miles that last a lifetime!"}, {"p": "Enjoy exclusive benefits and upgrades such as Reward Tickets and privileged access to a wide network of international lounges, including AlFursan’s next-level luxury."}, {"p": "Fly with SkyTeam, a distinguished global alliance of 19 airlines connecting you to over 1,150 worldwide destinations through more than 14,500 daily flights, serving 730 million passengers annually. Experience travel like never before, where every Mile unlocks a world of rewards."}, {"h": "Aerolineas Argentinas"}, {"p": "The leader in South America and has been a member of the global SkyTeam Alliance since 2012."}, {"h": "navigate_next"}, {"p": "Aeromexico"}, {"p": "A founding member of SkyTeam and is Mexico’s global airline operating 600 scheduled passenger flights per day."}, {"h": "navigate_next"}, {"p": "Air Europa"}, {"p": "A leading Spanish-owned airline among Europe’s modern carriers, offering advanced fleets and excellent service."}, {"h": "navigate_next"}, {"p": "Air France"}, {"p": "A major transport player, promoting and highlighting France throughout the world since 1933"}, {"h": "navigate_next"}, {"p": "China Airlines"}, {"p": "Taiwan’s largest airline, a leading Asian carrier since 1959, based at Taoyuan International Airport."}, {"h": "navigate_next"}, {"p": "China Eastern"}, {"p": "One of China’s three major airlines, operating a modern fleet that is one of the youngest of any major global airline."}, {"h": "navigate_next"}, {"p": "Delta Air Lines"}, {"p": "A founding member of the SkyTeam global alliance and leader in domestic and international travel."}, {"h": "navigate_next"}, {"p": "Garuda Indonesia"}, {"p": "The flagship airline of Indonesia, seamlessly connects more than 60 destinations worldwide."}, {"h": "navigate_next"}, {"p": "KLM"}, {"p": "The world’s oldest airline operating under its original name, pioneers customer focus, efficiency, and sustainability."}, {"h": "navigate_next"}, {"p": "Kenya Airways"}, {"p": "Kenya’s national carrier and top African airline, serving 53+ destinations globally with exceptional service."}, {"h": "navigate_next"}, {"p": "Korean Air"}, {"p": "A founding SkyTeam member, connects 119 destinations with 140 aircraft, based at Seoul’s Incheon Airport."}, {"h": "navigate_next"}, {"p": "Middle East Airlines"}, {"p": "Offers luxurious services on ground and aboard, showcasing Lebanese culture and renowned hospitality."}, {"h": "navigate_next"}, {"p": "SAS"}, {"p": "Scandinavia’s leading airline connects 130+ destinations, focusing on sustainability, care, and responsibility."}, {"h": "navigate_next"}, {"p": "TAROM"}, {"p": "Romanian Air Transport serves 50+ destinations, joined SkyTeam in 2010, and focuses on sustainability and innovation."}, {"h": "navigate_next"}, {"p": "Vietnam Airlines"}, {"p": "Vietnam Airlines operates 70 modern aircraft, blending Vietnamese culture with top service, linking 53 destinations."}, {"h": "navigate_next"}, {"p": "Virgin Atlantic"}, {"p": "Founded in 1984, Virgin Atlantic leads in innovation, sustainability, and customer service, aiming for net zero."}, {"h": "navigate_next"}, {"p": "XiamenAir"}, {"p": "Founded in 1984, Xiamen Airlines operates 150+ modern aircraft, serving global routes and promoting sustainability."}, {"h": "navigate_next"}], "EY": [{"p": "AlFursan members can now enjoy the benefit of earning Reward and Status miles as well as redeeming miles on Etihad Airways. Etihad’s main operational base is in United Arab Emirates, Abu Dhabi International Airport. Etihad operates to several international destinations such as the Middle East, Africa, Europe, Asia, Australia, and North America."}, {"h": "Earning Miles"}, {"p": "First Class"}, {"table": [["Booking Class", "Base Miles Earning Rate"], ["F, A", "275%"]]}, {"h": "Business Class"}, {"li": ["Economy Class", "Classes not eligible for earning AlFursan Miles"]}, {"h": "Miles Redeem Calculator"}, {"h": "Redeem"}, {"li": ["From", "expand_more", "swap_horiz", "Where to?", "keyboard_arrow_down", "Airline", "expand_more", "Tier", "expand_more", "Calculate"]}, {"h": "Terms and Conditions"}, {"li": ["General Terms and Conditions:", "• This partnership starts on the 28th of March 2021.", "• Flights marketed by Etihad and operated by a third-party carrier other than SAUDIA or Etihad airlines will not be eligible for AlFursan reward miles accrual.", "• Charter flights operated by Etihad are not eligible for mileage accrual.", "• The following booking classes are not eligible for mileage accrual: P, S, X, N, I, O.", "• Missing AlFursan miles can be claimed up to six months from the date of travel.", "• Elite benefits are not applicable on this partnership.", "• AlFursan program Terms and Conditions apply."]}, {"h": "More Information:"}, {"h": "Contact us for more information about miles redemption Phone:"}, {"h": "From within Saudi Arabia: 920022222"}, {"p": "From outside Saudi Arabia: +966126861010"}, {"p": "If you wish to redeem your miles on Etihad Airways, kindly contact AlFursan Care Center."}]};
+const AIR_EU = {"F3": "https://www.saudia.com/alfursan-information/partners/other-carriers/flyadeal", "sky": "https://www.saudia.com/earn-and-redeem/program-partners/skyteam-partners", "EY": "https://www.saudia.com/alfursan-information/partners/other-carriers/alfursan-etihad-airways"};
+const F3EN = {"head": ["Fare type", "Earning"], "rows": [["Fly", "Does not earn (redeemable)"], ["Fly+", "60% of distance"], ["FlyMax", "100% of distance"]]};
+if (EN){
+  COMM.forEach(p => { p.n = p.ee || p.en; p.en = ''; p.cat = CATEN[p.cat] || p.cat; if (p.er) p.rate = p.er; p.notes = p.enotes || p.notes; if (p.flag) p.flag = FLAGEN[p.flag] || p.flag; if (p.ed && p.ed.length) p.d = p.ed; if (p.eu) p.src = p.eu; });
+  AIRLINES.forEach(a => { a.ar = a.en; a.en = ''; a.city = AIRCITY[a.c] || a.city; if (AIRNOTES[a.c]) a.notes = AIRNOTES[a.c]; });
+  GROUP_META.sky.label = 'SkyTeam'; GROUP_META.bilateral.label = 'Direct partnership'; GROUP_META.ended.label = 'Ended partnership';
+  const ey = AIRLINES.find(a => a.c === 'EY'); ey.d = AIR_ED.EY; ey.src = AIR_EU.EY;
+  const f3 = AIRLINES.find(a => a.c === 'F3'); f3.d = AIR_ED.F3; f3.src = AIR_EU.F3; f3.earnHead = F3EN.head; f3.earn = F3EN.rows;
+  AIRLINES.filter(a => a.g === 'sky').forEach(a => { a.src = AIR_EU.sky; });
+}
+
+let commImported = false;
+
+/* ================= HELPERS ================= */
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fmtDate = iso => new Date(iso+'T00:00:00').toLocaleDateString(EN ? 'en-GB' : 'ar-SA-u-nu-latn-ca-gregory',{day:'numeric',month:'long',year:'numeric'});
+function daysSince(iso){ const d=new Date(iso+'T00:00:00'); const t=new Date(); t.setHours(0,0,0,0); return Math.floor((t-d)/86400000); }
+function hash(s){ let h=2166136261; for (const ch of String(s)){ h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); } return (h>>>0); }
+const polar = (r, t, y=0) => new THREE.Vector3(r*Math.cos(t), y, -r*Math.sin(t));
+function mkLabel(cls, html){ const o = document.createElement('div'); const i = document.createElement('div'); i.className = 'lbl ' + cls; i.innerHTML = html; o.appendChild(i); return {o, i}; }
+const CAT_COLORS = ['#3FB27A','#D8B260','#8FCB6E','#E39B6B','#5FBFA8','#B9A3E3','#E0C98F','#79B8E4'];
+
+/* ================= SCENE ================= */
+const stage = $('#stage');
+const DPR = LITE ? 1 : Math.min(devicePixelRatio, 2);
+const renderer = new THREE.WebGLRenderer({antialias:false, powerPreference:'high-performance'});
+renderer.setPixelRatio(DPR);
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.18;
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = LITE ? THREE.PCFShadowMap : THREE.PCFSoftShadowMap;
+stage.appendChild(renderer.domElement);
+const labelRenderer = new CSS2DRenderer();
+labelRenderer.domElement.className = 'labels';
+stage.appendChild(labelRenderer.domElement);
+
+const scene = new THREE.Scene();
+function canvasTex(w, h, paint, repeat){
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  paint(c.getContext('2d'), w, h);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
+  if (repeat){ t.wrapS = t.wrapT = THREE.RepeatWrapping; }
+  return t;
+}
+scene.background = canvasTex(512, 512, (g, w, h) => {
+  const r = g.createRadialGradient(w*0.5, h*0.62, 10, w*0.5, h*0.6, w*0.75);
+  r.addColorStop(0, '#163B29'); r.addColorStop(0.45, '#0A1C13'); r.addColorStop(1, '#030806');
+  g.fillStyle = r; g.fillRect(0, 0, w, h);
+});
+scene.fog = new THREE.Fog(0x050D09, 62, 110);
+{
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+}
+
+const camera = new THREE.OrthographicCamera(-10, 10, 10, -10, 0.1, 300);
+camera.position.set(34, 27, 34);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true; controls.dampingFactor = 0.07;
+controls.enablePan = false;
+controls.minPolarAngle = 0.55; controls.maxPolarAngle = 1.2;
+controls.minZoom = 0.75; controls.maxZoom = 3.4;
+controls.rotateSpeed = 0.6;
+controls.autoRotate = !reduce; controls.autoRotateSpeed = 0.35;
+const HOME_TARGET = new THREE.Vector3(0, 1.4, 0);
+controls.target.copy(HOME_TARGET);
+
+/* post-processing: bloom only on lights that are brighter than white */
+const composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(1, 1, {type:THREE.HalfFloatType, samples:LITE ? 0 : 4}));
+composer.addPass(new RenderPass(scene, camera));
+if (!LITE){ composer.addPass(new UnrealBloomPass(new THREE.Vector2(256, 256), 0.45, 0.5, 1.2)); }
+composer.addPass(new OutputPass());
+
+/* lights: warm dusk key, cool rim */
+scene.add(new THREE.HemisphereLight(0xA6DCC4, 0x07130D, 0.5));
+const sun = new THREE.DirectionalLight(0xFFDDB0, 1.75);
+sun.position.set(-14, 22, 9);
+sun.castShadow = true; sun.shadow.mapSize.set(LITE ? 1536 : 3072, LITE ? 1536 : 3072);
+Object.assign(sun.shadow.camera, {left:-15.5, right:15.5, top:15.5, bottom:-15.5, near:1, far:80});
+sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.02; sun.shadow.radius = 3;
+scene.add(sun);
+const rimLight = new THREE.DirectionalLight(0x7FC0EE, 0.7); rimLight.position.set(16, 7, -14); scene.add(rimLight);
+
+const glow = (hex, k) => new THREE.Color(hex).multiplyScalar(k);
+const MAT = {
+  concrete: new THREE.MeshStandardMaterial({color:0xD3CEC3, roughness:.72, envMapIntensity:.35}),
+  concreteDim: new THREE.MeshStandardMaterial({color:0x8B908D, roughness:.8, envMapIntensity:.25}),
+  darkGlass: new THREE.MeshStandardMaterial({color:0x14302A, roughness:.12, metalness:.7, envMapIntensity:1.1}),
+  asphalt: new THREE.MeshStandardMaterial({color:0x101B16, roughness:.95, envMapIntensity:.15}),
+  trunk: new THREE.MeshStandardMaterial({color:0x5A4632, roughness:.9}),
+  leaf: new THREE.MeshStandardMaterial({color:0x2E7D50, roughness:.8, flatShading:true, envMapIntensity:.3}),
+  leaf2: new THREE.MeshStandardMaterial({color:0x3F9461, roughness:.8, flatShading:true, envMapIntensity:.3}),
+  lamp: new THREE.MeshBasicMaterial({color:glow(0xFFD68F, 3.2)}),
+  pole: new THREE.MeshStandardMaterial({color:0x2B3A33, roughness:.5, metalness:.4}),
+  gold: new THREE.MeshBasicMaterial({color:glow(0xE6BE64, 2.4)}),
+  rim: new THREE.MeshBasicMaterial({color:glow(0x3FD08A, 2.6)}),
+  red: new THREE.MeshBasicMaterial({color:glow(0xFF3B30, 4)}),
+  white: new THREE.MeshStandardMaterial({color:0xF2F0EA, roughness:.35, metalness:.25, envMapIntensity:.8})
+};
+
+/* ---------- floating platform ---------- */
+const PR = 12.2;
+{
+  const slab = new THREE.Mesh(new THREE.CylinderGeometry(PR, PR, 0.5, 160), new THREE.MeshStandardMaterial({color:0x0F2219, roughness:.8, metalness:.15, envMapIntensity:.3}));
+  slab.position.y = -0.25; slab.receiveShadow = true; scene.add(slab);
+  const topTex = canvasTex(1024, 1024, (g, w, h) => {
+    const r = g.createRadialGradient(w/2, h/2, 40, w/2, h/2, w/2);
+    r.addColorStop(0, '#1A3A2A'); r.addColorStop(.55, '#132C20'); r.addColorStop(1, '#0F2419');
+    g.fillStyle = r; g.fillRect(0, 0, w, h);
+    g.strokeStyle = 'rgba(150,230,190,.06)'; g.lineWidth = 1.5;
+    for (let y = 0; y < h; y += 22) for (let x = (y/22)%2 ? 11 : 0; x < w; x += 22){ g.beginPath(); g.arc(x, y, 1.6, 0, Math.PI*2); g.stroke(); }
+    g.strokeStyle = 'rgba(150,230,190,.09)'; g.lineWidth = 2;
+    [0.44, 0.5, 0.92, 0.985].forEach(k => { g.beginPath(); g.arc(w/2, h/2, k*w/2, 0, Math.PI*2); g.stroke(); });
+  });
+  const top = new THREE.Mesh(new THREE.CircleGeometry(PR - 0.01, 160), new THREE.MeshStandardMaterial({map:topTex, roughness:.9, envMapIntensity:.25}));
+  top.rotation.x = -Math.PI/2; top.position.y = 0.002; top.receiveShadow = true; scene.add(top);
+  const rim = new THREE.Mesh(new THREE.TorusGeometry(PR, 0.05, 10, 240), MAT.rim); rim.rotation.x = Math.PI/2; scene.add(rim);
+  const rim2 = new THREE.Mesh(new THREE.TorusGeometry(PR, 0.025, 8, 240), new THREE.MeshBasicMaterial({color:glow(0x2FAE6E, 1.6)}));
+  rim2.rotation.x = Math.PI/2; rim2.position.y = -0.5; scene.add(rim2);
+  // glow skirt under the platform
+  const skirt = new THREE.Mesh(new THREE.CylinderGeometry(PR*0.995, PR*0.55, 2.6, 128, 1, true), new THREE.ShaderMaterial({
+    uniforms:{c:{value:new THREE.Color(0x2FAE6E)}},
+    vertexShader:`varying float vY; void main(){ vY = uv.y; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.0); }`,
+    fragmentShader:`uniform vec3 c; varying float vY; void main(){ gl_FragColor = vec4(c, pow(vY, 2.4)*0.16); }`,
+    transparent:true, depthWrite:false, side:THREE.DoubleSide, blending:THREE.AdditiveBlending
+  }));
+  skirt.position.y = -1.8; scene.add(skirt);
+  // light pool on the floor
+  const pool = new THREE.Mesh(new THREE.PlaneGeometry(64, 64), new THREE.MeshBasicMaterial({transparent:true, depthWrite:false, blending:THREE.AdditiveBlending, map: canvasTex(256, 256, (g, w, h) => {
+    const r = g.createRadialGradient(w/2, h/2, 0, w/2, h/2, w/2);
+    r.addColorStop(0, 'rgba(60,200,130,.2)'); r.addColorStop(.35, 'rgba(40,150,100,.07)'); r.addColorStop(1, 'rgba(0,0,0,0)');
+    g.fillStyle = r; g.fillRect(0, 0, w, h);
+  })}));
+  pool.rotation.x = -Math.PI/2; pool.position.y = -3.6; scene.add(pool);
+  const grid = new THREE.PolarGridHelper(36, 24, 14, 128, 0x1B4A33, 0x12301F);
+  grid.position.y = -3.62; grid.material.transparent = true; grid.material.opacity = .45; scene.add(grid);
+}
+/* orbiting tick ring outside the rim */
+const tickRing = new THREE.Group(); scene.add(tickRing);
+{
+  const n = 180, geo = new THREE.BoxGeometry(0.035, 0.03, 0.26);
+  const im = new THREE.InstancedMesh(geo, new THREE.MeshBasicMaterial({color:glow(0x58C994, 1.3)}), n);
+  const d = new THREE.Object3D();
+  for (let i = 0; i < n; i++){ const t = i/n*Math.PI*2; d.position.copy(polar(PR + 0.55, t, 0.02)); d.rotation.set(0, t - Math.PI/2, 0); d.scale.set(1, 1, i % 5 === 0 ? 1.9 : 1); d.updateMatrix(); im.setMatrixAt(i, d.matrix); }
+  tickRing.add(im);
+  const pts = []; for (let i = 0; i <= 256; i++) pts.push(polar(PR + 0.95, i/256*Math.PI*2, 0.02));
+  const l = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineDashedMaterial({color:0x3FB27A, dashSize:0.25, gapSize:0.2, transparent:true, opacity:.5}));
+  l.computeLineDistances(); tickRing.add(l);
+}
+
+/* ---------- ring road, lamps, cars ---------- */
+const ROAD_IN = 4.3, ROAD_OUT = 5.1;
+{
+  const road = new THREE.Mesh(new THREE.RingGeometry(ROAD_IN, ROAD_OUT, 180), MAT.asphalt);
+  road.rotation.x = -Math.PI/2; road.position.y = 0.01; road.receiveShadow = true; scene.add(road);
+  const edgeMat = new THREE.MeshBasicMaterial({color:0x9FB3A8, transparent:true, opacity:.55});
+  [ROAD_IN + 0.04, ROAD_OUT - 0.04].forEach(r => { const e = new THREE.Mesh(new THREE.RingGeometry(r - 0.012, r + 0.012, 180), edgeMat); e.rotation.x = -Math.PI/2; e.position.y = 0.013; scene.add(e); });
+  const pts = []; for (let i = 0; i <= 300; i++) pts.push(polar((ROAD_IN + ROAD_OUT)/2, i/300*Math.PI*2, 0.016));
+  const lane = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineDashedMaterial({color:0xE6BE64, dashSize:0.16, gapSize:0.14}));
+  lane.computeLineDistances(); scene.add(lane);
+  const n = 36, poles = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.014, 0.02, 0.42, 6), MAT.pole, n);
+  const bulbs = new THREE.InstancedMesh(new THREE.SphereGeometry(0.04, 10, 8), MAT.lamp, n);
+  const d = new THREE.Object3D();
+  for (let i = 0; i < n; i++){
+    const t = (i + 0.5)/n*Math.PI*2;
+    d.position.copy(polar(ROAD_OUT + 0.12, t, 0.21)); d.rotation.set(0,0,0); d.updateMatrix(); poles.setMatrixAt(i, d.matrix);
+    d.position.copy(polar(ROAD_OUT + 0.12, t, 0.44)); d.updateMatrix(); bulbs.setMatrixAt(i, d.matrix);
+  }
+  poles.castShadow = true; scene.add(poles, bulbs);
+}
+const cars = [];
+function makeCar(color){
+  const g = new THREE.Group();
+  const paint = new THREE.MeshStandardMaterial({color, roughness:.22, metalness:.6, envMapIntensity:1.3});
+  const lower = new THREE.Mesh(new RoundedBoxGeometry(0.38, 0.075, 0.17, 3, 0.03), paint); lower.position.y = 0.072;
+  const upper = new THREE.Mesh(new RoundedBoxGeometry(0.2, 0.07, 0.152, 3, 0.03), paint); upper.position.set(-0.025, 0.13, 0);
+  const win = new THREE.Mesh(new RoundedBoxGeometry(0.212, 0.044, 0.156, 2, 0.02), MAT.darkGlass); win.position.set(-0.025, 0.133, 0);
+  const tire = new THREE.MeshStandardMaterial({color:0x0E0E0E, roughness:.9});
+  const rimM = new THREE.MeshStandardMaterial({color:0xBFC4C2, roughness:.3, metalness:.9});
+  const wg = new THREE.CylinderGeometry(0.037, 0.037, 0.034, 16), rg = new THREE.CylinderGeometry(0.02, 0.02, 0.036, 10);
+  [[0.115, 0.08], [0.115, -0.08], [-0.115, 0.08], [-0.115, -0.08]].forEach(([x, z]) => {
+    const w = new THREE.Mesh(wg, tire); w.rotation.x = Math.PI/2; w.position.set(x, 0.037, z);
+    const r = new THREE.Mesh(rg, rimM); r.rotation.x = Math.PI/2; r.position.set(x, 0.037, z);
+    g.add(w, r);
+  });
+  const head = new THREE.MeshBasicMaterial({color:glow(0xFFF1CC, 3)}), tail = new THREE.MeshBasicMaterial({color:glow(0xFF2A2A, 2.4)});
+  [-0.055, 0.055].forEach(z => {
+    const h = new THREE.Mesh(new THREE.BoxGeometry(0.01, 0.022, 0.035), head); h.position.set(0.191, 0.085, z);
+    const tl = new THREE.Mesh(new THREE.BoxGeometry(0.01, 0.02, 0.04), tail); tl.position.set(-0.191, 0.088, z);
+    g.add(h, tl);
+  });
+  [lower, upper].forEach(m => { m.castShadow = true; });
+  g.add(lower, upper, win);
+  return g;
+}
+{
+  const cols = [0xEDEBE4, 0xD8B260, 0x2F9E68, 0x5FA3D6, 0x1B2B24, 0xC9544A];
+  for (let i = 0; i < 16; i++){
+    const g = makeCar(cols[i % cols.length]); scene.add(g);
+    const outer = i % 2 === 0;
+    cars.push({g, r: outer ? 4.9 : 4.5, dir: outer ? 1 : -1, t: i/16*Math.PI*2 + Math.random()*0.2, v: 0.09 + Math.random()*0.05});
+  }
+}
+
+/* ---------- airport + control tower ---------- */
+let towerLight = null;
+{
+  const apron = new THREE.Mesh(new THREE.CircleGeometry(ROAD_IN - 0.02, 160), new THREE.MeshStandardMaterial({color:0x15241D, roughness:.9, envMapIntensity:.2}));
+  apron.rotation.x = -Math.PI/2; apron.position.y = 0.006; apron.receiveShadow = true; scene.add(apron);
+  const taxi = []; for (let i = 0; i <= 260; i++) taxi.push(polar(3.95, i/260*Math.PI*2, 0.012));
+  const tl = new THREE.Line(new THREE.BufferGeometry().setFromPoints(taxi), new THREE.LineDashedMaterial({color:0xE6BE64, dashSize:0.1, gapSize:0.08, transparent:true, opacity:.8}));
+  tl.computeLineDistances(); scene.add(tl);
+  const plaza = new THREE.Mesh(new THREE.CylinderGeometry(1.45, 1.55, 0.1, 96), new THREE.MeshStandardMaterial({color:0x2A281D, roughness:.75, envMapIntensity:.3}));
+  plaza.position.y = 0.05; plaza.receiveShadow = true; scene.add(plaza);
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(1.5, 0.028, 8, 120), MAT.gold); ring.rotation.x = Math.PI/2; ring.position.y = 0.105; scene.add(ring);
+  const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.42, 3.1, 40), MAT.concrete);
+  shaft.position.y = 1.65; shaft.castShadow = true; scene.add(shaft);
+  [0.9, 1.7, 2.5].forEach(y => { const b = new THREE.Mesh(new THREE.CylinderGeometry(0.42 - y*0.06 + 0.02, 0.42 - y*0.06 + 0.02, 0.05, 40), MAT.darkGlass); b.position.y = y; scene.add(b); });
+  const band = new THREE.Mesh(new THREE.TorusGeometry(0.6, 0.03, 8, 64), MAT.gold); band.rotation.x = Math.PI/2; band.position.y = 3.22; scene.add(band);
+  const cab = new THREE.Mesh(new THREE.CylinderGeometry(0.78, 0.58, 0.58, 40), new THREE.MeshStandardMaterial({color:0x1A5C3D, emissive:0x37C47E, emissiveIntensity:1.25, roughness:.1, metalness:.6, envMapIntensity:1.2}));
+  cab.position.y = 3.5; cab.castShadow = true; scene.add(cab);
+  const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.86, 0.2, 40), MAT.concrete); cap.position.y = 3.89; cap.castShadow = true; scene.add(cap);
+  const mast = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.03, 0.8, 8), MAT.pole); mast.position.y = 4.38; scene.add(mast);
+  towerLight = new THREE.Mesh(new THREE.SphereGeometry(0.07, 12, 10), MAT.red); towerLight.position.y = 4.8; scene.add(towerLight);
+  const L = mkLabel('hub', T('الفرسان','AlFursan') + ' · <span class="ltr">JED</span> <span class="ltr">RUH</span>');
+  const lo = new CSS2DObject(L.o); lo.position.set(0, 5.25, 0); scene.add(lo);
+}
+
+/* ---------- planes ---------- */
+function makePlane(){
+  const g = new THREE.Group();
+  const green = new THREE.MeshStandardMaterial({color:0x1F8A55, roughness:.4, metalness:.2});
+  const body = new THREE.Mesh(new THREE.CapsuleGeometry(0.075, 0.62, 6, 14), MAT.white); body.rotation.z = Math.PI/2;
+  const wingShape = new THREE.Shape([new THREE.Vector2(0.1, 0), new THREE.Vector2(-0.12, 0.5), new THREE.Vector2(-0.2, 0.5), new THREE.Vector2(-0.07, 0), new THREE.Vector2(-0.2, -0.5), new THREE.Vector2(-0.12, -0.5)]);
+  const wing = new THREE.Mesh(new THREE.ExtrudeGeometry(wingShape, {depth:0.018, bevelEnabled:false}), MAT.white);
+  wing.rotation.x = -Math.PI/2; wing.position.set(0.05, -0.02, 0);
+  const tailShape = new THREE.Shape([new THREE.Vector2(0, 0), new THREE.Vector2(-0.13, 0.24), new THREE.Vector2(-0.2, 0.24), new THREE.Vector2(-0.14, 0)]);
+  const fin = new THREE.Mesh(new THREE.ExtrudeGeometry(tailShape, {depth:0.016, bevelEnabled:false}), green);
+  fin.position.set(-0.26, 0.04, -0.008);
+  const stabShape = new THREE.Shape([new THREE.Vector2(0, 0), new THREE.Vector2(-0.08, 0.17), new THREE.Vector2(-0.13, 0.17), new THREE.Vector2(-0.1, 0), new THREE.Vector2(-0.13, -0.17), new THREE.Vector2(-0.08, -0.17)]);
+  const stab = new THREE.Mesh(new THREE.ExtrudeGeometry(stabShape, {depth:0.012, bevelEnabled:false}), MAT.white);
+  stab.rotation.x = -Math.PI/2; stab.position.set(-0.27, 0.02, 0);
+  [-0.2, 0.2].forEach(z => { const e = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.12, 12), MAT.concreteDim); e.rotation.z = Math.PI/2; e.position.set(0.04, -0.06, z); g.add(e); });
+  const nl = new THREE.Mesh(new THREE.SphereGeometry(0.018, 8, 6), MAT.red); nl.position.set(-0.17, -0.01, 0.5);
+  const nr = new THREE.Mesh(new THREE.SphereGeometry(0.018, 8, 6), new THREE.MeshBasicMaterial({color:glow(0x3CFF8A, 3.5)})); nr.position.set(-0.17, -0.01, -0.5);
+  const windows = new THREE.Mesh(new THREE.BoxGeometry(0.44, 0.014, 0.153), new THREE.MeshStandardMaterial({color:0x10201A, roughness:.2, metalness:.5})); windows.position.set(0.03, 0.025, 0);
+  const cheat = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.018, 0.152), green); cheat.position.set(-0.02, -0.02, 0);
+  const cockpit = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.022, 0.1), new THREE.MeshStandardMaterial({color:0x0B1712, roughness:.1, metalness:.6})); cockpit.position.set(0.33, 0.03, 0);
+  const belly = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.03, 0.09), MAT.concreteDim); belly.position.set(0.03, -0.065, 0);
+  const strobe = new THREE.Mesh(new THREE.SphereGeometry(0.016, 8, 6), new THREE.MeshBasicMaterial({color:glow(0xFFFFFF, 4)})); strobe.position.set(-0.46, 0.27, 0); strobe.name = 'strobe';
+  [body, wing, fin, stab].forEach(m => { m.castShadow = true; g.add(m); });
+  g.add(nl, nr, windows, cheat, cockpit, belly, strobe);
+  return g;
+}
+const planes = [];
+[[3.0, 3.1, 0.2, 0], [8.0, 4.5, -0.09, 2], [10.6, 3.9, 0.065, 4.2]].forEach(([r, y, v, t0]) => {
+  const g = makePlane(); scene.add(g); planes.push({g, r, y, v, t:t0});
+});
+
+/* ---------- facade textures ---------- */
+function rng(seed){ let s = seed >>> 0 || 1; return () => (s = (s*1664525 + 1013904223) >>> 0) / 4294967296; }
+function glassTextures(seed){
+  const R = rng(seed), lit = [];
+  const W = 128, H = 256;
+  const map = canvasTex(W, H, (g) => {
+    const gr = g.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, '#2B5A50'); gr.addColorStop(1, '#14302A');
+    g.fillStyle = gr; g.fillRect(0, 0, W, H);
+    for (let y = 6; y < H; y += 16) for (let x = 4; x < W; x += 16){
+      const on = R() > 0.74; lit.push(on);
+      g.fillStyle = on ? '#D9BC7A' : (R() > .5 ? '#1D4038' : '#24493F'); g.fillRect(x, y, 12, 11);
+    }
+    g.fillStyle = 'rgba(255,255,255,.08)'; for (let y = 3; y < H; y += 16) g.fillRect(0, y, W, 1.5);
+  }, true);
+  let k = 0;
+  const emi = canvasTex(W, H, (g) => {
+    g.fillStyle = '#000'; g.fillRect(0, 0, W, H);
+    for (let y = 6; y < H; y += 16) for (let x = 4; x < W; x += 16){ if (lit[k++]){ g.fillStyle = '#FFDDA0'; g.fillRect(x, y, 12, 11); } }
+  }, true);
+  return [map, emi];
+}
+function facadeTextures(seed, base, win){
+  const R = rng(seed), lit = [];
+  const W = 128, H = 256;
+  const map = canvasTex(W, H, (g) => {
+    g.fillStyle = base; g.fillRect(0, 0, W, H);
+    for (let y = 10; y < H; y += 22){
+      g.fillStyle = 'rgba(0,0,0,.08)'; g.fillRect(0, y + 15, W, 3);
+      for (let x = 8; x < W; x += 20){ const on = R() > 0.7; lit.push(on); g.fillStyle = on ? '#F2D48E' : win; g.fillRect(x, y, 12, 13); }
+    }
+  }, true);
+  let k = 0;
+  const emi = canvasTex(W, H, (g) => {
+    g.fillStyle = '#000'; g.fillRect(0, 0, W, H);
+    for (let y = 10; y < H; y += 22) for (let x = 8; x < W; x += 20){ if (lit[k++]){ g.fillStyle = '#FFD99A'; g.fillRect(x, y, 12, 13); } }
+  }, true);
+  return [map, emi];
+}
+const TEX = {
+  glass: [11, 23, 37].map(s => glassTextures(s*7919)),
+  hotel: [5, 9].map(s => facadeTextures(s*104729, '#E9DFCB', '#3B4A44')),
+  shop: [3, 8, 14].map(s => facadeTextures(s*15485863, '#E4E8E3', '#33433D'))
+};
+function texMat(pair, rx, ry, opts){
+  const map = pair[0].clone(), emi = pair[1].clone();
+  map.repeat.set(rx, ry); emi.repeat.set(rx, ry); map.needsUpdate = emi.needsUpdate = true;
+  return new THREE.MeshStandardMaterial(Object.assign({map, emissiveMap:emi, emissive:0xFFD38A, emissiveIntensity:0.95}, opts));
+}
+const awningCache = {};
+function awningTex(color){
+  if (awningCache[color]) return awningCache[color];
+  return awningCache[color] = canvasTex(128, 16, (g) => { for (let i = 0; i < 8; i++){ g.fillStyle = i % 2 ? '#F3EFE6' : color; g.fillRect(i*16, 0, 16, 16); } });
+}
+function tint(hex, k, base){ return '#' + new THREE.Color(base || '#ffffff').lerp(new THREE.Color(hex), k).getHexString(); }
+
+/* ---------- partner signs ---------- */
+const logoImgs = {};
+function logoImg(key){ if (!key || !LOGOS[key]) return null; if (!logoImgs[key]){ const im = new Image(); im.src = LOGOS[key]; logoImgs[key] = im; } return logoImgs[key]; }
+const signCache = {};
+function signTexture({key, text, sub, strip}){
+  const id = [key, text, sub, strip].join('|');
+  if (signCache[id]) return signCache[id];
+  const W = 320, H = 200;
+  const c = document.createElement('canvas'); c.width = W; c.height = H;
+  const g = c.getContext('2d');
+  const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
+  const fit = (im, bw, bh, cx, cy) => { const k = Math.min(bw/im.naturalWidth, bh/im.naturalHeight); const w = im.naturalWidth*k, h = im.naturalHeight*k; g.drawImage(im, cx - w/2, cy - h/2, w, h); };
+  const draw = () => {
+    g.clearRect(0, 0, W, H);
+    g.save(); g.beginPath(); g.roundRect(4, 4, W-8, H-8, 26); g.clip();
+    g.fillStyle = '#FFFFFF'; g.fillRect(0, 0, W, H);
+    if (strip){ g.fillStyle = strip; g.fillRect(0, H-34, W, 34); }
+    const im = logoImg(key), si = logoImg(sub);
+    const areaH = strip ? H-60 : H-36;
+    if (im && im.complete && im.naturalWidth) fit(im, W-48, areaH, W/2, 8 + areaH/2 + 6);
+    else if (text){
+      g.fillStyle = '#12241B'; g.font = '700 92px "IBM Plex Mono", ui-monospace, monospace'; g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.fillText(text, si ? W/2 - 40 : W/2, strip ? 82 : 100);
+      if (si && si.complete && si.naturalWidth) fit(si, 92, 92, W - 70, 100);
+    }
+    g.restore();
+    tex.needsUpdate = true;
+  };
+  draw();
+  [logoImg(key), logoImg(sub)].forEach(im => { if (im && !im.complete) im.addEventListener('load', draw, {once:true}); });
+  return signCache[id] = tex;
+}
+const signMats = {};
+function signMat(opts){
+  const id = JSON.stringify(opts);
+  return signMats[id] || (signMats[id] = new THREE.MeshBasicMaterial({map: signTexture(opts), color: new THREE.Color(1.12, 1.12, 1.12), transparent:true, polygonOffset:true, polygonOffsetFactor:-2}));
+}
+const frameMat = new THREE.MeshStandardMaterial({color:0x22302A, roughness:.4, metalness:.6});
+function addSigns(g, logo, {w, y, z, roofY, roofW, roofD, rooftopBoard}){
+  if (!logo || !LOGOS[logo]) return;
+  const sm = signMat({key:logo});
+  const h = w*0.625;
+  const front = new THREE.Mesh(new THREE.PlaneGeometry(w, h), sm); front.position.set(0, y, z + 0.006);
+  const back = front.clone(); back.position.z = -z - 0.006; back.rotation.y = Math.PI;
+  g.add(front, back);
+  if (roofY != null){
+    const rs = new THREE.Mesh(new THREE.PlaneGeometry(roofW, roofD), sm); rs.rotation.x = -Math.PI/2; rs.position.y = roofY; g.add(rs);
+  }
+  if (rooftopBoard){
+    const bw = rooftopBoard.w, bh = bw*0.625, by = rooftopBoard.y + bh/2 + 0.08;
+    const board = new THREE.Mesh(new THREE.BoxGeometry(bw + 0.04, bh + 0.04, 0.03), frameMat); board.position.set(0, by, 0); board.castShadow = true;
+    const f = new THREE.Mesh(new THREE.PlaneGeometry(bw, bh), sm); f.position.set(0, by, 0.017);
+    const b = f.clone(); b.rotation.y = Math.PI; b.position.z = -0.017;
+    [-bw*0.35, bw*0.35].forEach(x => { const p = new THREE.Mesh(new THREE.BoxGeometry(0.025, 0.1, 0.025), frameMat); p.position.set(x, rooftopBoard.y + 0.05, 0); g.add(p); });
+    g.add(board, f, b);
+  }
+}
+
+/* ---------- building archetypes ---------- */
+const beaconGeo = new THREE.OctahedronGeometry(0.15, 0);
+function addBeacon(g, top){ const b = new THREE.Mesh(beaconGeo, MAT.gold); b.position.y = top + 0.45; g.add(b); return b; }
+function shadowAll(g){ g.traverse(o => { if (o.isMesh && !(o.material && o.material.map && o.material.isMeshBasicMaterial)){ o.castShadow = true; o.receiveShadow = true; } }); }
+
+function makeTower({fp, h, color, seed, logo, antenna}){
+  const g = new THREE.Group(), hl = [];
+  const mat = texMat(TEX.glass[seed % 3], fp/0.5, h/1.1, {roughness:.18, metalness:.55, envMapIntensity:1.1});
+  hl.push(mat);
+  const body = new THREE.Mesh(new RoundedBoxGeometry(fp, h, fp, 3, 0.05), mat); body.position.y = h/2;
+  const fins = new THREE.MeshStandardMaterial({color:0xC9CFC9, roughness:.4, metalness:.5});
+  [[1,1],[1,-1],[-1,1],[-1,-1]].forEach(([sx, sz]) => { const f = new THREE.Mesh(new THREE.BoxGeometry(0.035, h*0.98, 0.035), fins); f.position.set(sx*fp/2, h/2, sz*fp/2); g.add(f); });
+  const band = new THREE.Mesh(new THREE.BoxGeometry(fp*1.03, 0.045, fp*1.03), new THREE.MeshBasicMaterial({color:glow(color, 1.9)})); band.position.y = h - 0.1;
+  const crown = new THREE.Mesh(new RoundedBoxGeometry(fp*0.74, 0.22, fp*0.74, 2, 0.03), MAT.concrete); crown.position.y = h + 0.11;
+  g.add(body, band, crown);
+  let top = h + 0.22;
+  addSigns(g, logo, {w:fp*0.86, y:h - 0.16 - fp*0.27, z:fp/2, roofY:top + 0.004, roofW:fp*0.7, roofD:fp*0.7*0.64});
+  if (antenna){
+    const m = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.03, 0.9, 8), MAT.pole); m.position.y = top + 0.45; g.add(m);
+    const l = new THREE.Mesh(new THREE.SphereGeometry(0.045, 10, 8), MAT.red); l.position.y = top + 0.92; g.add(l);
+    top += 0.95;
+  }
+  shadowAll(g);
+  return {g, hl, top};
+}
+function makeHotel({fp, h, color, seed, logo}){
+  const g = new THREE.Group(), hl = [];
+  const tiers = [[1, 0.52], [0.8, 0.3], [0.6, 0.18]];
+  let y = 0;
+  tiers.forEach(([k, f], i) => {
+    const w = fp*k, th = h*f;
+    const mat = texMat(TEX.hotel[seed % 2], w/0.45, th/0.9, {roughness:.65, envMapIntensity:.4}); hl.push(mat);
+    const m = new THREE.Mesh(new RoundedBoxGeometry(w, th, w*0.92, 2, 0.04), mat); m.position.y = y + th/2; g.add(m);
+    const ledge = new THREE.Mesh(new THREE.BoxGeometry(w*1.04, 0.03, w*0.96), MAT.concrete); ledge.position.y = y + th + 0.015; g.add(ledge);
+    if (i === 0){ const pool = new THREE.Mesh(new THREE.PlaneGeometry(w*0.16, w*0.5), new THREE.MeshBasicMaterial({color:glow(0x4FC3E8, 1.3)})); pool.rotation.x = -Math.PI/2; pool.position.set(w*0.39, y + th + 0.034, 0); g.add(pool); }
+    y += th + 0.03;
+  });
+  const band = new THREE.Mesh(new THREE.BoxGeometry(fp*0.62, 0.035, fp*0.56), new THREE.MeshBasicMaterial({color:glow(color, 1.8)})); band.position.y = y + 0.02; g.add(band);
+  const topW = fp*0.6;
+  addSigns(g, logo, {w:topW*0.9, y:y - h*0.18/2 - 0.02, z:topW*0.92/2 + 0.002, rooftopBoard:{w:fp*0.78, y:y + 0.04}});
+  shadowAll(g);
+  return {g, hl, top: y + 0.12 + fp*0.78*0.625 + 0.1};
+}
+function makeShowroom({fp, color, seed, logo}){
+  const g = new THREE.Group(), hl = [];
+  const w = fp*1.3, d = fp*0.92, h = 0.5;
+  const body = new THREE.Mesh(new RoundedBoxGeometry(w, h, d, 2, 0.04), MAT.concrete); body.position.y = h/2; g.add(body);
+  const glassMat = new THREE.MeshStandardMaterial({color:0x1A3C33, emissive:0xCFEFFF, emissiveIntensity:0.6, roughness:.08, metalness:.6, envMapIntensity:1.2}); hl.push(glassMat);
+  const glass = new THREE.Mesh(new THREE.BoxGeometry(w*0.9, h*0.62, 0.02), glassMat); glass.position.set(0, h*0.36, d/2 + 0.005); g.add(glass);
+  const glass2 = glass.clone(); glass2.position.z = -d/2 - 0.005; g.add(glass2);
+  const stripe = new THREE.Mesh(new THREE.BoxGeometry(w*1.02, 0.05, d*1.02), new THREE.MeshBasicMaterial({color:glow(color, 1.8)})); stripe.position.y = h - 0.03; g.add(stripe);
+  const roofSlab = new THREE.Mesh(new THREE.BoxGeometry(w*1.06, 0.04, d*1.06), MAT.concrete); roofSlab.position.y = h + 0.02; g.add(roofSlab);
+  addSigns(g, logo, {w:w*0.5, y:h*0.36, z:d/2 + 0.02, roofY:h + 0.045, roofW:w*0.78, roofD:w*0.78*0.625});
+  [-1, 1].forEach(s => { const car = makeCar(s > 0 ? 0xEDEBE4 : 0x5FA3D6); car.scale.setScalar(0.85); car.position.set(s*w*0.26, 0, d/2 + 0.28); g.add(car); });
+  shadowAll(g);
+  return {g, hl, top: h + 0.06};
+}
+function makeShop({fp, h, color, seed, logo}){
+  const g = new THREE.Group(), hl = [];
+  const mat = texMat(TEX.shop[seed % 3], fp/0.45, h/0.9, {roughness:.7, envMapIntensity:.35, color:new THREE.Color(tint(color, 0.22))}); hl.push(mat);
+  const body = new THREE.Mesh(new RoundedBoxGeometry(fp, h, fp*0.92, 2, 0.04), mat); body.position.y = h/2; g.add(body);
+  const storeMat = new THREE.MeshStandardMaterial({color:0x173A30, emissive:0xFFE2A8, emissiveIntensity:1.1, roughness:.1, metalness:.5}); hl.push(storeMat);
+  const store = new THREE.Mesh(new THREE.BoxGeometry(fp*0.84, 0.24, 0.02), storeMat); store.position.set(0, 0.14, fp*0.46 + 0.005); g.add(store);
+  const awnSide = new THREE.MeshStandardMaterial({map:awningTex(color), roughness:.8});
+  const awn = new THREE.Mesh(new THREE.BoxGeometry(fp*0.92, 0.05, 0.16), [awnSide, awnSide, new THREE.MeshStandardMaterial({color, roughness:.7}), awnSide, awnSide, awnSide]);
+  awn.position.set(0, 0.31, fp*0.46 + 0.07); awn.rotation.x = 0.22; g.add(awn);
+  const parapet = new THREE.Mesh(new THREE.BoxGeometry(fp*1.02, 0.06, fp*0.94), MAT.concrete); parapet.position.y = h + 0.03; g.add(parapet);
+  const ac = new THREE.Mesh(new THREE.BoxGeometry(fp*0.18, 0.08, fp*0.14), MAT.concreteDim); ac.position.set(-fp*0.3, h + 0.1, -fp*0.25); g.add(ac);
+  addSigns(g, logo, {w:fp*0.78, y:Math.max(0.62, h - fp*0.3), z:fp*0.46, roofY:h + 0.062, roofW:fp*0.8, roofD:fp*0.8*0.625});
+  shadowAll(g);
+  return {g, hl, top: h + 0.06};
+}
+function makeHangar({color, dim, sign}){
+  const g = new THREE.Group();
+  const w = 0.86, d = 0.72, h = 0.24;
+  const base = new THREE.Mesh(new RoundedBoxGeometry(w, h, d, 2, 0.03), dim ? MAT.concreteDim : MAT.concrete); base.position.y = h/2; g.add(base);
+  const roofMat = new THREE.MeshStandardMaterial({color, roughness:.32, metalness:.55, envMapIntensity:1, emissive:color, emissiveIntensity: dim ? .04 : .14});
+  const roof = new THREE.Mesh(new THREE.CylinderGeometry(w/2, w/2, d, 28, 1, false, -Math.PI/2, Math.PI), roofMat);
+  roof.rotation.set(-Math.PI/2, 0, 0); roof.scale.set(1, 1, 0.62); roof.position.y = h; g.add(roof);
+  const door = new THREE.Mesh(new THREE.PlaneGeometry(w*0.7, h*0.92), new THREE.MeshStandardMaterial({color:0x0D1A14, emissive:0xFFE2A8, emissiveIntensity: dim ? 0 : .35}));
+  door.position.set(0, h*0.46, d/2 + 0.004); g.add(door);
+  const pad = new THREE.Mesh(new THREE.PlaneGeometry(w*0.86, 0.55), new THREE.MeshBasicMaterial({color, transparent:true, opacity: dim ? .1 : .22, depthWrite:false}));
+  pad.rotation.x = -Math.PI/2; pad.position.set(0, 0.014, d/2 + 0.3); g.add(pad);
+  let top = h + w/2*0.62;
+  if (sign){
+    const sm = signMat(sign);
+    const bw = 0.6, bh = bw*0.625, by = top + 0.08 + bh/2;
+    const board = new THREE.Mesh(new THREE.BoxGeometry(bw + 0.04, bh + 0.04, 0.03), frameMat); board.position.set(0, by, 0);
+    const f = new THREE.Mesh(new THREE.PlaneGeometry(bw, bh), sm); f.position.set(0, by, 0.017);
+    const b = f.clone(); b.rotation.y = Math.PI; b.position.z = -0.017;
+    [-0.2, 0.2].forEach(x => { const p = new THREE.Mesh(new THREE.BoxGeometry(0.025, 0.12, 0.025), frameMat); p.position.set(x, top + 0.04, 0); g.add(p); });
+    g.add(board, f, b);
+    top = by + bh/2;
+  }
+  shadowAll(g);
+  return {g, hl:[roofMat], top};
+}
+
+const pickRoots = [];
+const buildings = [];
+function register(b){
+  b.group.traverse(o => { if (o.isMesh) o.userData.bref = b; });
+  b.hlBase = b.hl.map(m => m.emissiveIntensity);
+  pickRoots.push(b.group); buildings.push(b);
+}
+
+/* airport ring: airline partners (hangars face the taxiway) */
+const AIR_R = 3.05;
+const airOrder = [...AIRLINES.filter(a=>a.g==='sky'), ...AIRLINES.filter(a=>a.g==='bilateral'), ...AIRLINES.filter(a=>a.g==='ended')];
+const GROUP_HEX = {sky:0x79B8E4, bilateral:0xD8B260, ended:0xE07A6E};
+airOrder.forEach((a, i) => {
+  const t = Math.PI/2 + i/airOrder.length*Math.PI*2;
+  const sign = a.logo ? {key:a.logo} : (a.g==='ended' ? {text:a.c, strip:'#C9544A'} : {text:a.c, sub:'Skyteam'});
+  const m = makeHangar({color:GROUP_HEX[a.g], dim:a.g==='ended', sign});
+  m.g.position.copy(polar(AIR_R, t)); m.g.rotation.y = t + Math.PI/2;
+  scene.add(m.g);
+  if (a.g !== 'ended' && (a.logo || i % 3 === 0)){
+    const p = makePlane(); p.scale.setScalar(0.72);
+    p.position.copy(polar(AIR_R + 0.78, t, 0.11)); p.rotation.y = t; scene.add(p);
+  }
+  const L = mkLabel('air', `<span class="ltr">${a.c}</span>`);
+  const lo = new CSS2DObject(L.o); lo.position.set(0, m.top + 0.3, 0); m.g.add(lo);
+  L.i.addEventListener('click', () => select('air', a.c));
+  register({kind:'air', id:a.c, group:m.g, hl:m.hl, lift:0, baseY:0, flag:false, data:a, label:lo, labelEl:L.i, top:m.top});
+});
+
+/* districts: commercial partners */
+const PLINTH = 0.14;
+const district = new THREE.Group(); scene.add(district);
+let districtLabels = [];
+let catColor = {};
+const ARCH = {'المالية والبنوك':'tower','الاتصالات':'telecom','الفنادق':'hotel','تأجير السيارات':'showroom','Financial':'tower','Telecom':'telecom','Hotels':'hotel','Car rental':'showroom'};
+function cats(){
+  const m = new Map();
+  COMM.forEach((p, idx) => { const k = p.cat || 'أخرى'; if (!m.has(k)) m.set(k, []); m.get(k).push({...p, idx}); });
+  return [...m.entries()].map(([name, list]) => ({name, list}));
+}
+function sectorShape(r0, r1, a0, a1){
+  const s = new THREE.Shape(), n = 48;
+  for (let i = 0; i <= n; i++){ const a = a0 + (a1 - a0)*i/n; const x = r1*Math.cos(a), y = r1*Math.sin(a); i ? s.lineTo(x, y) : s.moveTo(x, y); }
+  for (let i = n; i >= 0; i--){ const a = a0 + (a1 - a0)*i/n; s.lineTo(r0*Math.cos(a), r0*Math.sin(a)); }
+  return s;
+}
+function buildDistricts(){
+  for (let i = buildings.length-1; i >= 0; i--){ if (buildings[i].kind === 'com'){ const r = pickRoots.indexOf(buildings[i].group); if (r > -1) pickRoots.splice(r, 1); buildings.splice(i, 1); } }
+  districtLabels.forEach(l => l.o.element.remove());
+  districtLabels = [];
+  while (district.children.length) district.remove(district.children[0]);
+  catColor = {};
+
+  const sorted = cats().sort((a, b) => b.list.length - a.list.length);
+  const half = Math.ceil(sorted.length/2), big = sorted.slice(0, half), small = sorted.slice(half);
+  const cs = []; for (let i = 0; i < half; i++){ cs.push(big[i]); if (small[i]) cs.push(small[i]); }
+  const N = cs.length, gap = 0.15;
+  const weights = cs.map(c => Math.max(c.list.length, 3.4)), WS = weights.reduce((a, b) => a + b, 0);
+  const P0 = 5.5, P1 = 11.75;                 // plinth
+  const AV0 = 8.45, AV1 = 9.05;               // inner avenue that splits each district into two blocks
+  const ROWS = [6.3, 7.6, 9.85, 11.05];       // building rows (two per block)
+  const occupied = [], sectors = [];
+  const paveMat = new THREE.MeshStandardMaterial({color:0x2C3B34, roughness:.9, envMapIntensity:.2});
+  const parkMat = new THREE.MeshStandardMaterial({color:0x2C5A3C, roughness:.95, envMapIntensity:.2});
+  const lampSpots = [];
+  let acc = Math.PI/2 + 0.2;
+  cs.forEach((c, i) => {
+    const color = CAT_COLORS[i % CAT_COLORS.length]; catColor[c.name] = color;
+    const span = weights[i]/WS*(Math.PI*2 - gap*N);
+    const a0 = acc + gap/2; acc += span + gap;
+    sectors.push([a0, span]);
+    const plinthMat = new THREE.MeshStandardMaterial({color:new THREE.Color('#0F2018').lerp(new THREE.Color(color), 0.15), roughness:.85, envMapIntensity:.25});
+    [[P0, AV0], [AV1, P1]].forEach(([r0, r1]) => {
+      const geo = new THREE.ExtrudeGeometry(sectorShape(r0, r1, a0, a0 + span), {depth:PLINTH - 0.03, bevelEnabled:true, bevelThickness:0.03, bevelSize:0.04, bevelSegments:2, curveSegments:8});
+      geo.rotateX(-Math.PI/2);
+      const plinth = new THREE.Mesh(geo, plinthMat); plinth.receiveShadow = true; district.add(plinth);
+    });
+    // avenue between the two blocks
+    const av = new THREE.Mesh(new THREE.RingGeometry(AV0 - 0.02, AV1 + 0.02, 64, 1, a0 - 0.01, span + 0.02), MAT.asphalt);
+    av.rotation.x = -Math.PI/2; av.position.y = 0.012; av.receiveShadow = true; district.add(av);
+    const mid = []; for (let k = 0; k <= 80; k++) mid.push(polar((AV0 + AV1)/2, a0 + k/80*span, 0.016));
+    const ml = new THREE.Line(new THREE.BufferGeometry().setFromPoints(mid), new THREE.LineDashedMaterial({color:0xE6BE64, dashSize:0.12, gapSize:0.12, transparent:true, opacity:.7}));
+    ml.computeLineDistances(); district.add(ml);
+    for (let a = a0 + 0.06; a < a0 + span - 0.03; a += 0.16) lampSpots.push(polar(AV1 + 0.12, a, PLINTH));
+    const edge = []; for (let k = 0; k <= 80; k++) edge.push(polar(P1 + 0.04, a0 + k/80*span, PLINTH + 0.005));
+    district.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(edge), new THREE.LineBasicMaterial({color:glow(color, 1.6)})));
+
+    // spacing: widest that still fits everyone, buildings spread evenly over their row
+    const n = c.list.length;
+    let s = 1.6, slots;
+    for (; s >= 0.9; s -= 0.05){ slots = ROWS.map(r => Math.max(1, Math.floor((span*r - 0.2)/s))); if (slots.reduce((a, b) => a + b, 0) >= n) break; }
+    const capTot = slots.reduce((a, b) => a + b, 0);
+    const alloc = slots.map(x => Math.floor(n*x/capTot)); let rest = n - alloc.reduce((a, b) => a + b, 0);
+    const order = slots.map((x, k) => [n*x/capTot - alloc[k], k]).sort((a, b) => b[0] - a[0]);
+    for (let q = 0; rest > 0; q++, rest--) alloc[order[q % order.length][1]]++;
+    const fp = Math.min(0.66, s*0.5);
+    const arch = ARCH[c.name] || 'shop';
+    let k = 0;
+    ROWS.forEach((r, ri) => {
+      const m = alloc[ri]; if (!m) return;
+      const used = Math.min(span - 0.06, m*s/r);
+      for (let j = 0; j < m; j++){
+        const p = c.list[k++];
+        const t = a0 + span/2 + (m === 1 ? 0 : (j/(m-1) - 0.5)*(used - s/r*0.6));
+        const hs = hash(p.n), u = (hs % 1000)/1000, flagged = !!p.flag;
+        let built;
+        if (arch === 'tower' || arch === 'telecom') built = makeTower({fp, h: 1.4 + u*1.7, color, seed:hs, logo:p.logo, antenna: arch === 'telecom'});
+        else if (arch === 'hotel') built = makeHotel({fp, h: 1.4 + u*0.9, color, seed:hs, logo:p.logo});
+        else if (arch === 'showroom') built = makeShowroom({fp, color, seed:hs, logo:p.logo});
+        else built = makeShop({fp, h: 0.85 + u*0.55, color, seed:hs, logo:p.logo});
+        const beacon = flagged ? addBeacon(built.g, built.top) : null;
+        const pos = polar(r, t, PLINTH);
+        // paved lot under each building
+        const lotW = fp*(arch === 'showroom' ? 1.75 : 1.45);
+        const lot = new THREE.Mesh(new RoundedBoxGeometry(lotW, 0.02, fp*1.55, 2, 0.01), paveMat);
+        lot.position.set(pos.x, PLINTH + 0.01, pos.z); lot.rotation.y = t - Math.PI/2; lot.receiveShadow = true; district.add(lot);
+        built.g.position.copy(pos); built.g.rotation.y = t - Math.PI/2;
+        district.add(built.g);
+        occupied.push({x:pos.x, z:pos.z, r:lotW*0.62});
+        register({kind:'com', id:p.idx, group:built.g, hl:built.hl, lift:0, baseY:PLINTH, flag:flagged, beacon, data:p, top:built.top, cat:c.name});
+      }
+    });
+    const L = mkLabel('cat', `<span class="sw" style="display:inline-block;width:8px;height:8px;border-radius:2px;background:${color};margin-inline-end:6px"></span>${esc(c.name)}<em>${n}</em>`);
+    const lo = new CSS2DObject(L.o); lo.position.copy(polar(span < 0.45 && i % 2 ? P1 + 1.45 : P1 + 0.7, a0 + span/2, 0.5)); district.add(lo);
+    L.i.addEventListener('click', () => select('cat', c.name));
+    districtLabels.push({o:lo, name:c.name});
+  });
+
+  // radial streets in the gaps between districts
+  let a2 = Math.PI/2 + 0.2;
+  sectors.forEach(([a0, span]) => {
+    const g0 = a0 + span, g1 = g0 + gap;
+    const st = new THREE.Mesh(new THREE.RingGeometry(ROAD_OUT, P1, 8, 1, g0 + 0.01, gap - 0.02), MAT.asphalt);
+    st.rotation.x = -Math.PI/2; st.position.y = 0.011; st.receiveShadow = true; district.add(st);
+    const mid = [polar(ROAD_OUT + 0.1, (g0 + g1)/2, 0.016), polar(P1, (g0 + g1)/2, 0.016)];
+    const ml = new THREE.Line(new THREE.BufferGeometry().setFromPoints(mid), new THREE.LineDashedMaterial({color:0xE6BE64, dashSize:0.12, gapSize:0.12, transparent:true, opacity:.7}));
+    ml.computeLineDistances(); district.add(ml);
+  });
+
+  // avenue lamps
+  if (lampSpots.length){
+    const poles = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.012, 0.018, 0.36, 6), MAT.pole, lampSpots.length);
+    const bulbs = new THREE.InstancedMesh(new THREE.SphereGeometry(0.035, 8, 6), MAT.lamp, lampSpots.length);
+    const d = new THREE.Object3D();
+    lampSpots.forEach((p, i) => { d.position.set(p.x, PLINTH + 0.18, p.z); d.updateMatrix(); poles.setMatrixAt(i, d.matrix); d.position.y = PLINTH + 0.38; d.updateMatrix(); bulbs.setMatrixAt(i, d.matrix); });
+    poles.castShadow = true; district.add(poles, bulbs);
+  }
+
+  // parks and trees on the free ground
+  const R = rng(97);
+  const inSector = (p, margin) => {
+    const ang = Math.atan2(-p.z, p.x);
+    return sectors.some(([a0, span]) => { const nrm = ((ang - a0) % (Math.PI*2) + Math.PI*2) % (Math.PI*2); return nrm >= margin && nrm <= span - margin; });
+  };
+  const freeAt = (p, pad) => occupied.every(o => Math.hypot(o.x - p.x, o.z - p.z) > o.r + pad);
+  const onGround = r => (r > P0 + 0.2 && r < AV0 - 0.15) || (r > AV1 + 0.25 && r < P1 - 0.15);
+  // small parks: grass pads where a whole lot is free
+  for (let i = 0; i < 160; i++){
+    const r = ROWS[i % 4] + (R() - 0.5)*0.3, a = R()*Math.PI*2, p = polar(r, a, PLINTH);
+    if (!onGround(r) || !inSector(p, 0.08) || !freeAt(p, 0.75)) continue;
+    const park = new THREE.Mesh(new RoundedBoxGeometry(0.85, 0.025, 0.85, 2, 0.012), parkMat);
+    park.position.set(p.x, PLINTH + 0.012, p.z); park.rotation.y = a; park.receiveShadow = true; district.add(park);
+    occupied.push({x:p.x, z:p.z, r:0.35, park:true});
+  }
+  const spots = [];
+  for (let a = 0; a < Math.PI*2; a += 0.06) spots.push([P1 - 0.3, a + R()*0.02]);
+  for (let a = 0; a < Math.PI*2; a += 0.09){ spots.push([AV0 - 0.24, a + R()*0.03]); spots.push([AV1 + 0.3, a + 0.045 + R()*0.03]); }
+  for (let a = 0; a < Math.PI*2; a += 0.11) spots.push([P0 + 0.3, a + R()*0.03]);
+  occupied.filter(o => o.park).forEach(o => { for (let q = 0; q < 4; q++){ const r = Math.hypot(o.x, o.z) + (R() - 0.5)*0.5; const a = Math.atan2(-o.z, o.x) + (R() - 0.5)*0.5/r; spots.push([r, a, true]); } });
+  for (let i = 0; i < 220; i++) spots.push([P0 + 0.3 + R()*(P1 - P0 - 0.6), R()*Math.PI*2]);
+  const ok = spots.map(([r, a, inPark]) => ({p:polar(r, a, PLINTH), r, inPark})).filter(({p, r, inPark}) =>
+    onGround(r) && inSector(p, 0.03) && occupied.every(o => o.park && inPark ? true : Math.hypot(o.x - p.x, o.z - p.z) > o.r + 0.14)
+  ).map(x => x.p).slice(0, 340);
+  const crowns = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(0.15, 0), MAT.leaf, ok.length);
+  const crowns2 = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(0.1, 0), MAT.leaf2, ok.length);
+  const trunks = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.018, 0.024, 0.16, 6), MAT.trunk, ok.length);
+  const d = new THREE.Object3D();
+  ok.forEach((p, i) => {
+    const sc = 0.7 + R()*0.55;
+    d.position.set(p.x, PLINTH + 0.08*sc, p.z); d.rotation.set(0, R()*6, 0); d.scale.setScalar(sc); d.updateMatrix(); trunks.setMatrixAt(i, d.matrix);
+    d.position.set(p.x, PLINTH + 0.27*sc, p.z); d.updateMatrix(); crowns.setMatrixAt(i, d.matrix);
+    d.position.set(p.x + 0.04*sc, PLINTH + 0.4*sc, p.z - 0.02*sc); d.updateMatrix(); crowns2.setMatrixAt(i, d.matrix);
+  });
+  [crowns, crowns2, trunks].forEach(m => { m.castShadow = true; district.add(m); });
+}
+buildDistricts();
+
+/* ================= STATE ================= */
+const groupsOn = {sky:true, bilateral:true, ended:true, commercial:true, flagOnly:false};
+let selected = null, hovered = null;
+function shown(b){
+  if (b.kind === 'air') return groupsOn[b.data.g] && !groupsOn.flagOnly;
+  return groupsOn.commercial && (!groupsOn.flagOnly || b.flag);
+}
+function applyGroups(){
+  buildings.forEach(b => { b.group.visible = shown(b); });
+  districtLabels.forEach(l => { l.o.visible = groupsOn.commercial; });
+}
+
+/* selection marker */
+const selRing = new THREE.Mesh(new THREE.RingGeometry(0.55, 0.66, 48), new THREE.MeshBasicMaterial({color:new THREE.Color(0xE6BE64).multiplyScalar(1.8), transparent:true, side:THREE.DoubleSide, depthWrite:false}));
+selRing.rotation.x = -Math.PI/2; selRing.visible = false; scene.add(selRing);
+const pin = new THREE.Mesh(new THREE.ConeGeometry(0.2, 0.42, 4), new THREE.MeshBasicMaterial({color:new THREE.Color(0xFFD27A).multiplyScalar(1.6)}));
+pin.rotation.x = Math.PI; pin.visible = false; scene.add(pin);
+let pinBase = 0;
+
+/* ================= INTERACTION ================= */
+const ray = new THREE.Raycaster(), mouse = new THREE.Vector2();
+const tip = $('#tip');
+let downAt = null;
+function pick(ev){
+  const r = renderer.domElement.getBoundingClientRect();
+  mouse.set(((ev.clientX-r.left)/r.width)*2-1, -((ev.clientY-r.top)/r.height)*2+1);
+  ray.setFromCamera(mouse, camera);
+  const hits = ray.intersectObjects(pickRoots.filter(g => g.visible), true);
+  return hits.length ? hits[0].object.userData.bref : null;
+}
+function tipHTML(b){
+  if (b.kind === 'air'){
+    const a = b.data;
+    const cls = a.g==='ended' ? 'red' : (a.g==='bilateral' ? 'warn' : '');
+    return (a.logo ? `<div class="tl"><img src="${LOGOS[a.logo]}" alt=""></div>` : '') + `<b><span class="ltr">${a.c}</span> · ${esc(a.ar)}</b><span class="${cls}">${a.g==='ended' ? T('انتهت ','Ended ')+fmtDate(a.ended) : esc(a.city)+' — '+GROUP_META[a.g].label}</span>`;
+  }
+  const p = b.data;
+  return (p.logo && LOGOS[p.logo] ? `<div class="tl"><img src="${LOGOS[p.logo]}" alt=""></div>` : '') + `<b>${esc(p.n)}</b><span class="${p.flag?'warn':''}">${p.flag ? esc(p.flag) : esc(p.rate || p.cat)}</span>`;
+}
+renderer.domElement.addEventListener('pointermove', ev => {
+  if (ev.pointerType !== 'mouse') return;
+  const b = pick(ev); hovered = b;
+  renderer.domElement.style.cursor = b ? 'pointer' : 'grab';
+  if (b){ tip.hidden = false; tip.innerHTML = tipHTML(b); tip.style.left = ev.clientX+'px'; tip.style.top = ev.clientY+'px'; }
+  else tip.hidden = true;
+});
+renderer.domElement.addEventListener('pointerleave', () => { hovered = null; tip.hidden = true; });
+renderer.domElement.addEventListener('pointerdown', ev => { downAt = [ev.clientX, ev.clientY]; });
+renderer.domElement.addEventListener('pointerup', ev => {
+  if (!downAt) return;
+  const moved = Math.hypot(ev.clientX-downAt[0], ev.clientY-downAt[1]); downAt = null;
+  if (moved > 6) return;
+  const b = pick(ev);
+  if (b) select(b.kind, b.id);
+});
+controls.addEventListener('start', () => { controls.autoRotate = false; });
+
+let focus = null;
+function focusOn(pos, zoom){
+  focus = {fromT: controls.target.clone(), toT: pos.clone(), fromZ: camera.zoom, toZ: zoom, t0: performance.now(), dur: reduce ? 1 : 900};
+}
+function findB(kind, id){ return buildings.find(b => b.kind === kind && b.id === id); }
+function select(kind, id){
+  selected = {kind, id};
+  controls.autoRotate = false;
+  const b = (kind === 'air' || kind === 'com') ? findB(kind, id) : null;
+  if (b){
+    const wp = new THREE.Vector3(); b.group.getWorldPosition(wp);
+    selRing.position.set(wp.x, b.baseY + 0.02, wp.z); selRing.visible = true;
+    pin.position.set(wp.x, 0, wp.z); pinBase = b.baseY + b.top + (b.beacon ? 1.05 : 0.6); pin.visible = true;
+    focusOn(new THREE.Vector3(wp.x, 0.8, wp.z), Math.max(camera.zoom, 1.9));
+  } else if (kind === 'cat'){
+    selRing.visible = false; pin.visible = false;
+    const l = districtLabels.find(x => x.name === id);
+    if (l){ const p = l.o.position; focusOn(new THREE.Vector3(p.x*0.75, 0.8, p.z*0.75), 1.45); }
+  }
+  renderPanel();
+}
+function goHome(){
+  selected = null; selRing.visible = false; pin.visible = false;
+  focusOn(HOME_TARGET, 1);
+  if (!reduce) controls.autoRotate = true;
+  renderPanel();
+}
+
+document.querySelectorAll('#legend button').forEach(b => b.addEventListener('click', () => {
+  const g = b.dataset.g; groupsOn[g] = !groupsOn[g]; b.setAttribute('aria-pressed', String(groupsOn[g])); applyGroups();
+}));
+
+/* search */
+const q = $('#q'), results = $('#results');
+let resList = [], resIdx = -1;
+function norm(s){ return String(s||'').toLowerCase().replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/^ال/,''); }
+function doSearch(){
+  const s = norm(q.value.trim());
+  if (!s){ results.hidden = true; resList = []; return; }
+  const air = AIRLINES.filter(a => [a.c,a.ar,a.en,a.city,a.iata].some(x => norm(x).includes(s))).map(a => ({kind:'air', id:a.c, label:`<span class="ltr">${a.c}</span> · ${esc(a.ar)}`, k:a.city}));
+  const com = COMM.map((p, idx) => ({p, idx})).filter(({p}) => [p.n,p.en,p.cat].some(x => norm(x).includes(s))).map(({p, idx}) => ({kind:'com', id:idx, label:esc(p.n)+(p.en?` <span class="ltr" style="color:var(--ink-3);font-size:12px">${esc(p.en)}</span>`:''), k:p.cat||T('أخرى','Other')}));
+  resList = [...air, ...com].slice(0, 9); resIdx = -1;
+  results.innerHTML = resList.length ? resList.map((r,i) => `<button type="button" data-i="${i}">${r.label}<span class="k">${esc(r.k)}</span></button>`).join('')
+    : `<button type="button" disabled>${T('لا نتيجة','No results')}</button>`;
+  results.hidden = false;
+}
+function choose(r){ if (!r) return; results.hidden = true; q.value = ''; select(r.kind, r.id); }
+q.addEventListener('input', doSearch);
+q.addEventListener('keydown', e => {
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp'){ e.preventDefault(); if (!resList.length) return; resIdx = (resIdx + (e.key==='ArrowDown'?1:-1) + resList.length) % resList.length; results.querySelectorAll('button').forEach((b,i)=>b.classList.toggle('active', i===resIdx)); }
+  else if (e.key === 'Enter'){ choose(resList[resIdx >= 0 ? resIdx : 0]); }
+  else if (e.key === 'Escape'){ results.hidden = true; q.blur(); }
+});
+results.addEventListener('click', e => { const b = e.target.closest('button[data-i]'); if (b) choose(resList[+b.dataset.i]); });
+document.addEventListener('click', e => { if (!e.target.closest('.search')) results.hidden = true; });
+document.addEventListener('keydown', e => {
+  if (e.key === '/' && document.activeElement !== q){ e.preventDefault(); q.focus(); }
+  if (e.key === 'Escape' && selected && document.activeElement !== q) goHome();
+});
+
+/* ================= PANEL ================= */
+const pbody = $('#pbody'), ptitle = $('#ptitle'), backBtn = $('#back');
+backBtn.addEventListener('click', goHome);
+
+function overview(){
+  const by = g => AIRLINES.filter(a => a.g === g);
+  const row = a => `<button class="row" type="button" data-air="${a.c}"><span class="code ltr">${a.c}</span>${esc(a.ar)}<span class="city">${esc(a.city)}</span></button>`;
+  const cs = cats();
+  const flagged = COMM.filter(p => p.flag).length;
+  return `
+  <div class="kpis">
+    <div class="kpi"><div class="v">${by('sky').length}</div><div class="k">${T('عضو سكاي تيم','SkyTeam members')}</div></div>
+    <div class="kpi"><div class="v">${by('bilateral').length}</div><div class="k">${T('شراكة مباشرة نشطة','Active direct partnerships')}</div></div>
+    <div class="kpi"><div class="v" style="color:var(--ended)">${by('ended').length}</div><div class="k">${T('شراكة منتهية','Ended partnerships')}</div></div>
+    <div class="kpi"><div class="v">${COMM.length}</div><div class="k">${T('شريك تجاري','Commercial partners')}</div></div>
+    <div class="kpi"><div class="v" style="color:var(--gold)">${flagged}</div><div class="k">${T('بشروط خاصة أو تنبيه','With special terms or a note')}</div></div>
+    <div class="kpi"><div class="v">180</div><div class="k">${T('يوماً للمطالبة الرجعية — طيران الشركاء','days to claim retroactively, partner airlines')}</div></div>
+  </div>
+  <div class="sec"><h3><i style="background:var(--green)"></i>${T('الأحياء التجارية','Commercial districts')}</h3><div class="rows">${cs.sort((a,b)=>b.list.length-a.list.length).map(c => `<button class="row" type="button" data-cat="${esc(c.name)}"><span class="sw" style="background:${catColor[c.name]}"></span>${esc(c.name)}<span class="n">${c.list.length}</span></button>`).join('')}</div></div>
+  <div class="sec"><h3><i style="background:var(--sky)"></i>${T('المطار — سكاي تيم','Airport: SkyTeam')}</h3><div class="rows">${by('sky').map(row).join('')}</div></div>
+  <div class="sec"><h3><i style="background:var(--gold)"></i>${T('شراكة مباشرة','Direct partnership')}</h3><div class="rows">${by('bilateral').map(row).join('')}</div></div>
+  <div class="sec"><h3><i style="background:var(--ended)"></i>${T('منتهية — للمطالبات التاريخية فقط','Ended: for historical claims only')}</h3><div class="rows">${by('ended').map(row).join('')}</div></div>
+  <p class="foot">${T('المبنى المعلَّم بماسة ذهبية على سطحه شريك بشروط خاصة أو تنبيه. المصادر: صفحة شركاء برنامج الفرسان على saudia.com (قائمة الشركاء روجعت في 3 ديسمبر 2026، والتفاصيل كما قُرئت في 29 نوفمبر 2026) · ملاحظات الشروط الخاصة من نسخة 26 أكتوبر 2026 ولم تُراجع من جديد · تعميم حجز مكافآت سكاي تيم، أغسطس 2026. المعدل المعروض هو ملخص القائمة وقد يكون أفضل معدل فقط.','A building marked with a gold diamond on its roof is a partner with special terms or a note. Sources: the AlFursan partners page on saudia.com (partner list checked 3 December 2026, details as read on 29 November 2026) · special-terms notes are carried over from the 26 October 2026 version and were not re-checked · SkyTeam reward booking circular, August 2026. The rate shown is a summary of the list and may be the best rate only.')}</p>`;
+}
+
+function offHTML(d, src){
+  if (!d || !d.length) return src ? `<a class="srclink" href="${esc(src)}" target="_blank" rel="noopener noreferrer">${T('صفحة الشريك على saudia.com ↗','Partner page on saudia.com ↗')}</a>` : '';
+  const body = d.map(b => {
+    if (b.h) return `<h4>${esc(b.h)}</h4>`;
+    if (b.p) return `<p>${esc(b.p)}</p>`;
+    if (b.li) return `<ul>${b.li.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
+    if (b.table) return `<div class="tw"><table>${b.table.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</table></div>`;
+    return '';
+  }).join('');
+  return `<details class="offwrap" open><summary>${T('التفاصيل الرسمية كما في صفحة الشريك','Official details as on the partner page')}</summary><div class="off">${body}</div></details>`
+    + (src ? `<a class="srclink" href="${esc(src)}" target="_blank" rel="noopener noreferrer">${T('فتح الصفحة على saudia.com ↗','Open the page on saudia.com ↗')}</a>` : '');
+}
+function airlineView(a){
+  const meta = GROUP_META[a.g];
+  const awardCls = a.award ? a.award.split('/') : [];
+  const awardLbl = ['Y','J','F'];
+  let ended = '';
+  if (a.ended){
+    const ds = daysSince(a.ended);
+    ended = `<div class="note red">${EN ? `<strong>The partnership ended on ${fmtDate(a.ended)}.</strong> The partner is still listed on saudia.com. Any flight before this date is at least ${ds} days old, so ${ds>180?'outside':'inside'} the 180-day window.` : `<strong>انتهت الشراكة في ${fmtDate(a.ended)}.</strong> الشريك ما زال مدرجاً على saudia.com. أي رحلة قبل هذا التاريخ مضى عليها ${ds} يوماً على الأقل، أي ${ds>180?'خارج':'داخل'} نافذة الـ180 يوماً.`}</div>`;
+  }
+  return `
+  <div class="title-block">
+    ${a.logo ? `<div class="logo-board"><img src="${LOGOS[a.logo]}" alt="${esc(a.en)}"></div>` : (a.g==='sky' ? `<div class="logo-board" style="height:58px;min-width:0"><img src="${LOGOS.Skyteam}" alt="SkyTeam" style="max-height:40px"></div>` : '')}
+    <h2>${esc(a.ar)}</h2>
+    <div class="en">${esc(a.en)}</div>
+    <div class="chips"><span class="chip ${meta.chip}">${meta.label}</span><span class="chip"><span class="ltr">${a.c}</span></span><span class="chip">${esc(a.city)} · <span class="ltr">${a.iata}</span></span></div>
+  </div>
+  ${ended}
+  <dl class="facts">
+    ${a.noRetro ? '' : `<div><dt>${T('المطالبة الرجعية','Retroactive claim')}</dt><dd>${T('خلال 180 يوماً من تاريخ الرحلة','Within 180 days of the flight date')}</dd></div>`}
+    ${a.award ? `<div><dt>${T('فئات حجز المكافآت','Reward booking classes')}</dt><dd><div class="classes" dir="ltr">${awardCls.map((x,i)=>`<span class="cls" title="${awardLbl[i]}">${x}</span>`).join('')}</div><div style="font-size:11.5px;color:var(--ink-3);margin-top:4px">${T('بالترتيب:','In order:')} <span class="ltr">${awardCls.map((_,i)=>awardLbl[i]).join(' / ')}</span></div></dd></div>` : ''}
+    ${a.noEarn ? `<div><dt>${T('فئات لا تكسب','Classes that do not earn')}</dt><dd><div class="classes" dir="ltr">${a.noEarn.map(x=>`<span class="cls no">${x}</span>`).join('')}</div></dd></div>` : ''}
+  </dl>
+  ${a.earn ? `<div class="sec"><h3>${T('جدول الكسب','Earning table')}</h3><table class="earn"><tr><th>${a.earnHead ? esc(a.earnHead[0]) : T('درجة الحجز','Booking class')}</th><th>${a.earnHead ? esc(a.earnHead[1]) : T('الأميال الأساسية','Base miles')}</th></tr>${a.earn.map(r => `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('')}</table></div>` : ''}
+  ${(a.notes||[]).map(n => `<div class="note">${esc(n)}</div>`).join('')}
+  ${a.g !== 'ended' && !a.noRetro ? `
+  <div class="check">
+    <h4>${T('هل الرحلة داخل نافذة المطالبة؟','Is the flight inside the claim window?')}</h4>
+    <div class="inline"><input type="date" id="rc-date" aria-label="${T('تاريخ الرحلة','Flight date')}"><button class="btn" type="button" id="rc-go">${T('افحص','Check')}</button></div>
+    <div id="rc-out" hidden></div>
+  </div>` : ''}
+  ${a.d ? offHTML(a.d, a.src) : (a.g==='sky' ? `<div class="note">${T('روابط «معرفة المزيد» لأعضاء سكاي تيم في صفحة التحالف على saudia.com معطلة حالياً وتفتح صفحة 404، لذلك لا توجد تفاصيل رسمية لكل شركة هنا.','The "Learn more" links for SkyTeam members on the alliance page on saudia.com are currently broken and open a 404 page, so there are no official details for each airline here.')}</div>` + offHTML(null, a.src) : '')}
+  `;
+}
+
+function partnerView(p, idx){
+  const others = cats().find(c => c.name === (p.cat||'أخرى')).list.filter(x => x.idx !== idx);
+  return `
+  <div class="title-block">
+    ${p.logo && LOGOS[p.logo] ? `<div class="logo-board"><img src="${LOGOS[p.logo]}" alt="${esc(p.en||p.n)}"></div>` : ''}
+    <h2>${esc(p.n)}</h2>
+    ${p.en ? `<div class="en ltr" style="font-family:var(--body)">${esc(p.en)}</div>` : ''}
+    <div class="chips"><span class="chip"><span style="width:8px;height:8px;border-radius:2px;background:${catColor[p.cat||'أخرى']}"></span>${esc(p.cat||'أخرى')}</span>${p.code?`<span class="chip">${T('رمز','Code')} <span class="ltr">${esc(p.code)}</span></span>`:''}${p.flag?`<span class="chip warn">${esc(p.flag)}</span>`:''}</div>
+  </div>
+  ${p.rate ? `<div class="rate"><small>${T('معدل الكسب كما في قائمة الشركاء','Earning rate as on the partners list')}</small>${esc(p.rate)}</div>` : ''}
+  ${p.notes && p.notes.length ? `<div class="sec"><h3>${T('ما يجب أن يعرفه الموظف','What staff need to know')}</h3><ul class="cond">${p.notes.map(n=>`<li>${esc(n)}</li>`).join('')}</ul></div>` : ''}
+  ${offHTML(p.d, p.src)}
+  ${others.length ? `<div class="sec"><h3>${T('في نفس الحي','In the same district')}</h3><div class="rows">${others.map(o => `<button class="row" type="button" data-com="${o.idx}">${o.logo && LOGOS[o.logo] ? `<span class="lg sm"><img src="${LOGOS[o.logo]}" alt=""></span>` : ''}${esc(o.n)}${o.flag?`<span class="n" style="color:var(--gold);font-family:var(--body);font-size:11.5px">${esc(o.flag)}</span>`:''}</button>`).join('')}</div></div>` : ''}`;
+}
+
+function catView(name){
+  const c = cats().find(x => x.name === name);
+  if (!c) return overview();
+  return `
+  <div class="title-block"><h2>${esc(c.name)}</h2><div class="chips"><span class="chip">${c.list.length} ${T('شريك','partners')}</span></div></div>
+  <div class="plist">${c.list.map(p => `
+    <button class="pcard" type="button" data-com="${p.idx}">
+      ${p.logo && LOGOS[p.logo] ? `<span class="lg"><img src="${LOGOS[p.logo]}" alt=""></span>` : ''}
+      <div class="body"><div class="h"><span class="nm">${esc(p.n)}</span>${p.en?`<span class="chip"><span class="ltr">${esc(p.en)}</span></span>`:''}${p.flag?`<span class="chip warn">${esc(p.flag)}</span>`:''}</div>
+      ${p.rate ? `<div class="r">${esc(p.rate)}</div>` : (p.notes && p.notes[0] ? `<div class="r">${esc(p.notes[0])}</div>` : '')}</div>
+    </button>`).join('')}</div>`;
+}
+
+function renderPanel(){
+  if (!selected){ ptitle.textContent = T('المدينة','The city'); backBtn.hidden = true; pbody.innerHTML = overview(); }
+  else if (selected.kind === 'air'){ ptitle.textContent = T('شريك طيران','Airline partner'); backBtn.hidden = false; pbody.innerHTML = airlineView(AIRLINES.find(a => a.c === selected.id)); }
+  else if (selected.kind === 'com'){ ptitle.textContent = T('شريك تجاري','Commercial partner'); backBtn.hidden = false; pbody.innerHTML = partnerView(COMM[selected.id], selected.id); }
+  else { ptitle.textContent = T('حي تجاري','Commercial district'); backBtn.hidden = false; pbody.innerHTML = catView(selected.id); }
+  pbody.scrollTop = 0;
+  wirePanel();
+}
+function wirePanel(){
+  pbody.querySelectorAll('[data-air]').forEach(b => b.addEventListener('click', () => select('air', b.dataset.air)));
+  pbody.querySelectorAll('[data-cat]').forEach(b => b.addEventListener('click', () => select('cat', b.dataset.cat)));
+  pbody.querySelectorAll('[data-com]').forEach(b => b.addEventListener('click', () => select('com', +b.dataset.com)));
+  const imp = $('#imp'); if (imp) imp.addEventListener('click', () => $('#importFile').click());
+  const go = $('#rc-go');
+  if (go) go.addEventListener('click', () => {
+    const v = $('#rc-date').value, out = $('#rc-out'); out.hidden = false;
+    if (!v){ out.className = 'res bad'; out.textContent = T('اختر تاريخ الرحلة أولاً.','Choose the flight date first.'); return; }
+    const ds = daysSince(v);
+    if (ds < 0){ out.className = 'res bad'; out.textContent = T('التاريخ في المستقبل. تحقق من الإدخال.','The date is in the future. Check the input.'); return; }
+    const left = 180 - ds;
+    if (left >= 0){ out.className = 'res ok'; out.innerHTML = EN ? `Inside the window. <b>${ds}</b> days have passed, <b>${left}</b> days left.` : `داخل النافذة. مضى <b>${ds}</b> يوماً، والمتبقي <b>${left}</b> يوماً.`; }
+    else { out.className = 'res bad'; out.innerHTML = EN ? `Outside the window. <b>${ds}</b> days have passed, <b>${-left}</b> days past the deadline.` : `خارج النافذة. مضى <b>${ds}</b> يوماً، أي بعد المهلة بـ <b>${-left}</b> يوماً.`; }
+  });
+  const cp = $('#cp');
+  if (cp) cp.addEventListener('click', () => {
+    const done = () => { cp.textContent = T('نُسخ','Copied'); setTimeout(()=>cp.textContent=T('نسخ','Copy'), 1400); };
+    const fallback = () => getSelection().selectAllChildren($('#amd'));
+    try { navigator.clipboard.writeText($('#amd').textContent).then(done, fallback); } catch(e){ fallback(); }
+  });
+}
+
+/* import */
+function parseCSV(text){
+  const rows=[]; let row=[], cur='', qd=false;
+  for (let i=0;i<text.length;i++){ const ch=text[i];
+    if (qd){ if (ch==='"'){ if (text[i+1]==='"'){cur+='"';i++;} else qd=false; } else cur+=ch; }
+    else if (ch==='"') qd=true; else if (ch===','){row.push(cur);cur='';} else if (ch==='\n'){row.push(cur);rows.push(row);row=[];cur='';} else if (ch!=='\r') cur+=ch; }
+  if (cur||row.length){row.push(cur);rows.push(row);}
+  return rows.filter(r=>r.some(c=>c.trim()));
+}
+const KEYS = {n:['name','partner','الاسم','الشريك'], cat:['category','الفئة','التصنيف'], code:['code','الرمز'], rate:['rate','earning','المعدل'], note:['note','notes','ملاحظة','ملاحظات'], en:['english','en','الاسم الإنجليزي'], flag:['flag','تنبيه']};
+function mapObj(o){
+  const out = {}; const lk = Object.keys(o).reduce((m,k)=>(m[k.trim().toLowerCase()]=o[k],m),{});
+  for (const [f, names] of Object.entries(KEYS)){ for (const nm of names){ if (lk[nm] != null && String(lk[nm]).trim() !== ''){ out[f] = String(lk[nm]).trim(); break; } } }
+  if (out.note){ out.notes = [out.note]; delete out.note; }
+  return out;
+}
+$('#importFile').addEventListener('change', e => {
+  const f = e.target.files[0]; if (!f) return;
+  const fr = new FileReader();
+  fr.onload = () => {
+    let list = [];
+    try {
+      if (f.name.toLowerCase().endsWith('.json')){ const j = JSON.parse(fr.result); list = (Array.isArray(j) ? j : (j.partners||[])).map(mapObj); }
+      else { const g = parseCSV(String(fr.result)); const h = g[0]; list = g.slice(1).map(r => mapObj(Object.fromEntries(h.map((k,i)=>[k, r[i]])))); }
+    } catch(err){ list = []; }
+    list = list.filter(p => p.n);
+    if (!list.length){ pbody.insertAdjacentHTML('afterbegin', `<div class="note red">تعذّرت قراءة الملف. تأكد أن فيه عمود name (أو الاسم) على الأقل.</div>`); return; }
+    COMM = list; commImported = true; buildDistricts(); applyGroups(); goHome();
+  };
+  fr.readAsText(f, 'utf-8');
+  e.target.value = '';
+});
+
+/* ================= LOOP ================= */
+function resize(){
+  const w = Math.max(1, stage.clientWidth), h = Math.max(1, stage.clientHeight);
+  renderer.setSize(w, h); labelRenderer.setSize(w, h);
+  composer.setPixelRatio(DPR); composer.setSize(w, h);
+  const aspect = w/h;
+  const viewH = Math.max(23.5, 28.5/aspect);
+  camera.left = -viewH*aspect/2; camera.right = viewH*aspect/2; camera.top = viewH/2; camera.bottom = -viewH/2;
+  HOME_TARGET.y = aspect < 1 ? 2.6 : 1.5;
+  if (!selected && !focus) controls.target.copy(HOME_TARGET);
+  camera.updateProjectionMatrix();
+}
+new ResizeObserver(resize).observe(stage);
+resize();
+
+const clock = new THREE.Clock();
+let stageVisible = true;
+new IntersectionObserver(es => { stageVisible = es[0].isIntersecting; }).observe(stage);
+function loop(){
+  if (document.hidden || !stageVisible){ clock.getDelta(); setTimeout(() => requestAnimationFrame(loop), 400); return; }
+  const dt = Math.min(clock.getDelta(), 0.05), t = clock.elapsedTime;
+  if (focus){
+    const k = Math.min(1, (performance.now()-focus.t0)/focus.dur), e = k<.5 ? 4*k*k*k : 1-Math.pow(-2*k+2,3)/2;
+    controls.target.lerpVectors(focus.fromT, focus.toT, e);
+    camera.zoom = focus.fromZ + (focus.toZ - focus.fromZ)*e; camera.updateProjectionMatrix();
+    if (k >= 1) focus = null;
+  }
+  controls.update();
+
+  if (!reduce){
+    cars.forEach(c => { c.t += c.v*dt*c.dir; c.g.position.copy(polar(c.r, c.t, 0.012)); c.g.rotation.y = c.t + (c.dir > 0 ? Math.PI/2 : -Math.PI/2); });
+    planes.forEach(p => {
+      p.t += p.v*dt;
+      const pos = polar(p.r, p.t, p.y + Math.sin(t*0.8 + p.r)*0.15);
+      const ahead = polar(p.r, p.t + Math.sign(p.v)*0.05, p.y);
+      p.g.position.copy(pos);
+      p.g.lookAt(ahead); p.g.rotateY(-Math.PI/2); p.g.rotateX(-Math.sign(p.v)*0.18);
+      const s = p.g.getObjectByName('strobe'); if (s) s.visible = (t*1.3 + p.r) % 1 < 0.12;
+    });
+    tickRing.rotation.y += dt*0.02;
+    if (towerLight) towerLight.visible = (t % 1.6) < 0.8;
+  } else {
+    cars.forEach(c => { c.g.position.copy(polar(c.r, c.t, 0.012)); c.g.rotation.y = c.t + (c.dir > 0 ? Math.PI/2 : -Math.PI/2); });
+    planes.forEach(p => p.g.position.copy(polar(p.r, p.t, p.y)));
+  }
+
+  const selB = selected && (selected.kind === 'air' || selected.kind === 'com') ? findB(selected.kind, selected.id) : null;
+  const selCat = selected && selected.kind === 'cat' ? selected.id : null;
+  buildings.forEach(b => {
+    const target = (b === hovered || b === selB) ? 0.2 : 0;
+    b.lift += (target - b.lift) * Math.min(1, dt*10);
+    b.group.position.y = b.baseY + b.lift;
+    const glowUp = (b === hovered || b === selB || (selCat && b.cat === selCat));
+    b.hl.forEach((m, i) => { const goal = b.hlBase[i]*(glowUp ? 1.7 : 1) + (glowUp && b.hlBase[i] < 0.3 ? 0.35 : 0); m.emissiveIntensity += (goal - m.emissiveIntensity) * Math.min(1, dt*8); });
+    if (b.beacon){ b.beacon.rotation.y += dt*1.6; b.beacon.position.y = b.top + 0.45 + (reduce ? 0 : Math.sin(t*2 + b.id)*0.08); }
+    if (b.label) b.label.visible = b.group.visible && (b === hovered || b === selB);
+  });
+  if (pin.visible){ pin.position.y = pinBase + 0.22 + (reduce ? 0 : Math.abs(Math.sin(t*3))*0.25); pin.rotation.y += dt*1.5; }
+  if (selRing.visible){ const f = reduce ? .5 : (t*0.9) % 1; selRing.scale.setScalar(1 + f*0.6); selRing.material.opacity = 1 - f; }
+
+  composer.render();
+  labelRenderer.render(scene, camera);
+  requestAnimationFrame(loop);
+}
+
+if (EN){
+  const set = (sel, v) => { const e = document.querySelector(sel); if (e) e.textContent = v; };
+  document.title = 'AlFursan Partners City';
+  set('.brand h1', 'AlFursan Partners City');
+  set('.brand p', 'The airport in the middle for airline partners · districts around it for commercial partners');
+  $('#q').placeholder = 'Search for a partner, e.g. KL · SAB · Rotana'; $('#q').setAttribute('aria-label', 'Search for a partner');
+  set('#back', 'Overview'); set('#ptitle', 'The city');
+  $('.panel').setAttribute('aria-label', 'Partner details'); $('.stage-wrap').setAttribute('aria-label', 'Interactive partners city');
+  const lg = {sky:'SkyTeam', bilateral:'Direct partnership', ended:'Ended', commercial:'Commercial'};
+  document.querySelectorAll('#legend button[data-g]').forEach(b => { const g = b.dataset.g; const n = [...b.childNodes].filter(x => x.nodeType === 3).pop(); if (n) n.textContent = lg[g] || 'Special terms only'; });
+  set('.hint', 'Drag to rotate · scroll to zoom · click any building');
+}
+const langBtn = document.createElement('button'); langBtn.type = 'button'; langBtn.id = 'langbtn'; langBtn.textContent = EN ? 'العربية' : 'English';
+langBtn.addEventListener('click', () => { try { localStorage.setItem('city-lang', EN ? 'ar' : 'en'); } catch(e){} const u = new URL(location.href); u.searchParams.set('lang', EN ? 'ar' : 'en'); location.href = u.href; });
+const liteBtn = document.createElement('button'); liteBtn.type = 'button'; liteBtn.id = 'litebtn';
+liteBtn.textContent = LITE ? T('جودة كاملة','Full quality') : T('وضع خفيف','Light mode');
+liteBtn.title = T('يخفف الرسوم على الأجهزة الضعيفة','Lighter graphics for weaker devices');
+liteBtn.addEventListener('click', () => { try { localStorage.setItem('city-lite', LITE ? '0' : '1'); } catch(e){} const u = new URL(location.href); u.searchParams.delete('lite'); location.href = u.href; });
+const toolsBox = document.createElement('div'); toolsBox.className = 'tools'; toolsBox.append(liteBtn, langBtn);
+document.querySelector('.top').appendChild(toolsBox);
+window.addEventListener('message', ev => { if (ev.data && ev.data.cityLang && (ev.data.cityLang === 'en') !== EN){ try { localStorage.setItem('city-lang', ev.data.cityLang); } catch(e){} const u = new URL(location.href); u.searchParams.set('lang', ev.data.cityLang); location.href = u.href; } });
+applyGroups();
+renderPanel();
+loop();
+{ const sp = (QS.get('sel') || '').split(':'); if (sp[0] === 'com') select('com', +sp[1]); else if (sp[0] === 'air') select('air', sp[1]); }
+</script>
+
+
+</body></html>
