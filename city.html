@@ -246,7 +246,7 @@ details.offwrap summary:hover{color:var(--ink)}
         </div>
         <div>
           <h1>مدينة شركاء الفرسان</h1>
-          <p>المطار في الوسط لشركاء الطيران · الأحياء حوله للشركاء التجاريين</p>
+          <p>المطار في الطرف الشمالي لشركاء الطيران · أحياء المدينة للشركاء التجاريين</p>
         </div>
       </div>
       <div class="search">
@@ -272,6 +272,7 @@ details.offwrap summary:hover{color:var(--ink)}
 <script src="city-comm2.js"></script>
 <script src="city-logos1.js"></script>
 <script src="city-logos2.js"></script>
+<script src="city-logos3.js"></script>
 <script type="importmap">
 {"imports":{
   "three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
@@ -302,28 +303,29 @@ if (EN) document.documentElement.classList.add('en');
 
 /* ================= DATA ================= */
 const AIRLINES = [
-  {c:'AF', ar:'إير فرانس', en:'Air France', city:'باريس', iata:'CDG', lat:49.01, lon:2.55, g:'sky', award:'X/O'},
-  {c:'KL', ar:'كيه إل إم', en:'KLM Royal Dutch Airlines', city:'أمستردام', iata:'AMS', lat:52.31, lon:4.76, g:'sky', award:'X/O'},
-  {c:'DL', ar:'دلتا', en:'Delta Air Lines', city:'أتلانتا', iata:'ATL', lat:33.64, lon:-84.43, g:'sky', award:'N/O/R'},
-  {c:'VS', ar:'فيرجن أتلانتيك', en:'Virgin Atlantic', city:'لندن', iata:'LHR', lat:51.47, lon:-0.45, g:'sky', award:'A/G'},
-  {c:'AM', ar:'إيروميكسيكو', en:'Aeroméxico', city:'مكسيكو سيتي', iata:'MEX', lat:19.44, lon:-99.07, g:'sky', award:'X/O'},
-  {c:'AR', ar:'الخطوط الأرجنتينية', en:'Aerolíneas Argentinas', city:'بوينس آيرس', iata:'EZE', lat:-34.82, lon:-58.54, g:'sky', award:'T/U/P'},
-  {c:'UX', ar:'إير يوروبا', en:'Air Europa', city:'مدريد', iata:'MAD', lat:40.49, lon:-3.57, g:'sky', award:'X/O'},
-  {c:'SK', ar:'الخطوط الإسكندنافية', en:'SAS', city:'كوبنهاغن', iata:'CPH', lat:55.62, lon:12.65, g:'sky', award:'X/O'},
-  {c:'RO', ar:'تاروم', en:'TAROM', city:'بوخارست', iata:'OTP', lat:44.57, lon:26.10, g:'sky', award:'X/O'},
-  {c:'ME', ar:'طيران الشرق الأوسط', en:'Middle East Airlines', city:'بيروت', iata:'BEY', lat:33.82, lon:35.49, g:'sky', award:'X/R'},
-  {c:'KQ', ar:'الخطوط الكينية', en:'Kenya Airways', city:'نيروبي', iata:'NBO', lat:-1.32, lon:36.93, g:'sky', award:'X/O'},
-  {c:'KE', ar:'الخطوط الكورية', en:'Korean Air', city:'سيول', iata:'ICN', lat:37.46, lon:126.44, g:'sky', award:'X/O'},
-  {c:'CI', ar:'تشاينا إيرلاينز', en:'China Airlines', city:'تايبيه', iata:'TPE', lat:25.08, lon:121.23, g:'sky', award:'S/O/E'},
-  {c:'MU', ar:'تشاينا إيسترن', en:'China Eastern', city:'شنغهاي', iata:'PVG', lat:31.14, lon:121.81, g:'sky', award:'X/O/A'},
-  {c:'MF', ar:'شيامن إير', en:'XiamenAir', city:'شيامن', iata:'XMN', lat:24.54, lon:118.13, g:'sky', award:'X/O/A'},
-  {c:'VN', ar:'الخطوط الفيتنامية', en:'Vietnam Airlines', city:'هانوي', iata:'HAN', lat:21.22, lon:105.81, g:'sky', award:'X/O'},
-  {c:'GA', ar:'جارودا الإندونيسية', en:'Garuda Indonesia', city:'جاكرتا', iata:'CGK', lat:-6.13, lon:106.66, g:'sky', award:'X/O'},
+  {c:'AF', ar:'إير فرانس', en:'Air France', city:'باريس', iata:'CDG', lat:49.01, lon:2.55, g:'sky', award:'X/O', logo:'AF'},
+  {c:'KL', ar:'كيه إل إم', en:'KLM Royal Dutch Airlines', city:'أمستردام', iata:'AMS', lat:52.31, lon:4.76, g:'sky', award:'X/O', logo:'KL'},
+  {c:'DL', ar:'دلتا', en:'Delta Air Lines', city:'أتلانتا', iata:'ATL', lat:33.64, lon:-84.43, g:'sky', award:'N/O/R', logo:'DL'},
+  {c:'VS', ar:'فيرجن أتلانتيك', en:'Virgin Atlantic', city:'لندن', iata:'LHR', lat:51.47, lon:-0.45, g:'sky', award:'A/G', logo:'VS'},
+  {c:'AM', ar:'إيروميكسيكو', en:'Aeroméxico', city:'مكسيكو سيتي', iata:'MEX', lat:19.44, lon:-99.07, g:'sky', award:'X/O', logo:'AM'},
+  {c:'AR', ar:'الخطوط الأرجنتينية', en:'Aerolíneas Argentinas', city:'بوينس آيرس', iata:'EZE', lat:-34.82, lon:-58.54, g:'sky', award:'T/U/P', logo:'AR'},
+  {c:'UX', ar:'إير يوروبا', en:'Air Europa', city:'مدريد', iata:'MAD', lat:40.49, lon:-3.57, g:'sky', award:'X/O', logo:'UX'},
+  {c:'SK', ar:'الخطوط الإسكندنافية', en:'SAS', city:'كوبنهاغن', iata:'CPH', lat:55.62, lon:12.65, g:'sky', award:'X/O', logo:'SK'},
+  {c:'RO', ar:'تاروم', en:'TAROM', city:'بوخارست', iata:'OTP', lat:44.57, lon:26.10, g:'sky', award:'X/O', logo:'RO'},
+  {c:'ME', ar:'طيران الشرق الأوسط', en:'Middle East Airlines', city:'بيروت', iata:'BEY', lat:33.82, lon:35.49, g:'sky', award:'X/R', logo:'ME'},
+  {c:'KQ', ar:'الخطوط الكينية', en:'Kenya Airways', city:'نيروبي', iata:'NBO', lat:-1.32, lon:36.93, g:'sky', award:'X/O', logo:'KQ'},
+  {c:'KE', ar:'الخطوط الكورية', en:'Korean Air', city:'سيول', iata:'ICN', lat:37.46, lon:126.44, g:'sky', award:'X/O', logo:'KE'},
+  {c:'CI', ar:'تشاينا إيرلاينز', en:'China Airlines', city:'تايبيه', iata:'TPE', lat:25.08, lon:121.23, g:'sky', award:'S/O/E', logo:'CI'},
+  {c:'MU', ar:'تشاينا إيسترن', en:'China Eastern', city:'شنغهاي', iata:'PVG', lat:31.14, lon:121.81, g:'sky', award:'X/O/A', logo:'MU'},
+  {c:'MF', ar:'شيامن إير', en:'XiamenAir', city:'شيامن', iata:'XMN', lat:24.54, lon:118.13, g:'sky', award:'X/O/A', logo:'MF'},
+  {c:'VN', ar:'الخطوط الفيتنامية', en:'Vietnam Airlines', city:'هانوي', iata:'HAN', lat:21.22, lon:105.81, g:'sky', award:'X/O', logo:'VN'},
+  {c:'GA', ar:'جارودا الإندونيسية', en:'Garuda Indonesia', city:'جاكرتا', iata:'CGK', lat:-6.13, lon:106.66, g:'sky', award:'X/O', logo:'GA'},
   {c:'EY', ar:'الاتحاد للطيران', en:'Etihad Airways', city:'أبوظبي', iata:'AUH', lat:24.43, lon:54.65, g:'bilateral', award:'N/I', logo:'Etihad',
     noEarn:['P','S','X','N','I','O'],
     notes:[]},
   {c:'F3', ar:'طيران أديل', en:'flyadeal', city:'الرياض', iata:'RUH', lat:24.96, lon:46.70, g:'bilateral', logo:'flyadeal-logo-156x121', noRetro:true,
     notes:['أجرة Fly لا تكسب أميالاً.','مزايا فئات الفرسان لا تنطبق على رحلات F3.']},
+  {c:'PR', ar:'الخطوط الفلبينية', en:'Philippine Airlines', city:'مانيلا', iata:'MNL', lat:14.51, lon:121.02, g:'bilateral', logo:'PAL'},
   {c:'AZ', ar:'إيتا إيرويز', en:'ITA Airways', city:'روما', iata:'FCO', lat:41.80, lon:12.25, g:'ended', ended:'2025-11-15',
     noEarn:['O','F','R','G'],
     notes:['الدرجة السياحية الممتازة: A · P · U.','قائمتا استبعاد: O · F · R · G لا تكسب، وF السياحية وZ الأعمال لا تُحجز ولا تكسب.']},
@@ -354,12 +356,17 @@ Object.assign(AIRLINES.find(a => a.c === 'F3'), {
   notes:['مزايا العضوية الفضية والذهبية لا تنطبق على رحلات طيران أديل: الصالات والأولوية والوزن الإضافي.','رصيد المستوى مُنح ترويجياً من 23 يونيو 2025 حتى 30 يونيو 2026 فقط.','الاستبدال من موقع طيران أديل على أي مقعد متاح، بلا تواريخ محجوبة.','المطالبة بالأميال المفقودة خلال 6 أشهر من تاريخ السفر.'],
   src: AIRDET['flyadeal-logo-156x121'].src, d: AIRDET['flyadeal-logo-156x121'].d
 });
+Object.assign(AIRLINES.find(a => a.c === 'PR'), {
+  noRetro:true,
+  earn:[['Y, B','100%'],['H, K, M, Q','75%'],['L, V, U, E, G','50%'],['T','25%']],
+  src:'https://www.saudia.com/ar-SA/alfursan-information/partners/other-carriers/philippine-airlines'
+});
 AIRLINES.filter(a => a.g === 'sky').forEach(a => { a.src = AIRDET['Skyteam'].src; });
 
 const COMM_TOTAL = COMM.length;
 const CATEN = {"المالية والبنوك": "Financial", "تأجير السيارات": "Car rental", "الفنادق": "Hotels", "التسوق": "Retail", "السفر": "Travel", "الخدمات": "Services", "التأمين": "Insurance", "الاتصالات": "Telecom", "الأعمال الخيرية": "Charity", "أخرى": "Other"};
 const FLAGEN = {"حد أدنى": "Minimum", "شروط خاصة": "Special terms", "تنبيه": "Note", "يُخلط بينهما": "Easily confused", "حد أقصى": "Cap", "حد أدنى وأقصى": "Min and max"};
-const AIRCITY = {"AF": "Paris", "KL": "Amsterdam", "DL": "Atlanta", "VS": "London", "AM": "Mexico City", "AR": "Buenos Aires", "UX": "Madrid", "SK": "Copenhagen", "RO": "Bucharest", "ME": "Beirut", "KQ": "Nairobi", "KE": "Seoul", "CI": "Taipei", "MU": "Shanghai", "MF": "Xiamen", "VN": "Hanoi", "GA": "Jakarta", "EY": "Abu Dhabi", "F3": "Riyadh", "AZ": "Rome", "CZ": "Guangzhou"};
+const AIRCITY = {"AF": "Paris", "KL": "Amsterdam", "DL": "Atlanta", "VS": "London", "AM": "Mexico City", "AR": "Buenos Aires", "UX": "Madrid", "SK": "Copenhagen", "RO": "Bucharest", "ME": "Beirut", "KQ": "Nairobi", "KE": "Seoul", "CI": "Taipei", "MU": "Shanghai", "MF": "Xiamen", "VN": "Hanoi", "GA": "Jakarta", "EY": "Abu Dhabi", "F3": "Riyadh", "PR": "Manila", "AZ": "Rome", "CZ": "Guangzhou"};
 const AIRNOTES = {"EY": ["No miles on Etihad flights operated by a carrier other than Saudia or Etihad, and elite benefits do not apply to this partnership.", "Missing miles can be claimed within 6 months of the travel date. The partnership started on 28 March 2021."], "F3": ["Silver and Gold membership benefits do not apply on flyadeal flights: lounges, priority and extra baggage.", "Tier credit was granted as a promotion from 23 June 2025 to 30 June 2026 only.", "Redemption is on the flyadeal website on any available seat, with no blackout dates.", "Missing miles can be claimed within 6 months of the travel date."], "AZ": ["Premium Economy: A, P, U.", "Two exclusion lists: O, F, R, G do not earn, and economy F and business Z can neither be booked nor earn."], "CZ": ["W at 110% and S at 100% are listed under Economy on the current page, not under \"Premium Economy\"."]};
 const AIR_ED = {"F3": [{"h": "Now you can easily earn and redeem AlFursan Miles onboard flyadeal!"}, {"p": "Add your Miles in simple steps and create memories that last ForLife."}, {"h": "Earn more Miles, unlock exclusive benefits, and enjoy:"}, {"h": "Reward Miles"}, {"li": ["Exclusive benefits", "Additional seats", "More destinations"]}, {"table": [["How to Earn Miles with flyadeal"], ["You can earn AlFursan Miles when flying with flyadeal."], ["Miles are awarded based on the fare class selected (Fly+ or FlyMax) and the distance traveled."], ["How to Redeem Your Miles"], ["Redeem your Miles for any available seat with no restrictions or capacity limitations."], ["You can redeem the full value of your flight, including taxes and fees."], ["Fare", "Redeeming Miles", "Earning Miles", "Average of earned Miles (based on distance traveled)"], ["Fly", "Yes", "No", "-"], ["Fly+", "Yes", "Yes", "60%"], ["FlyMax", "Yes", "Yes", "100%"], ["Adding Miles"], ["You can add your AlFursan membership number during booking to ensure Miles are credited correctly."], ["Miles earned from flyadeal flights will be automatically credited to your AlFursan account by entering your membership number."], ["You can also claim missing Miles retroactively within 6 months of the travel date."]]}, {"h": "Embark on your journey with AlFursan and flyadeal today!"}, {"h": "Frequently asked questions"}, {"li": ["View all FAQs", "chevron_right", "Can I earn Miles when flying with flyadeal?"]}, {"li": ["Yes, as an AlFursan Program member, you can earn Reward Miles when flying onboard flyadeal. Please make sure to enter your AlFursan membership number during booking.", "Tier Miles will be credited during the offer period from 23 June 2025 to 30 June 2026. If you’re not a member yet, kindly register here"]}, {"h": "Can I redeem my AlFursan Reward Miles to book flyadeal flights?"}, {"li": ["Can I benefit from the perks of AlFursan Silver and Gold Tiers onboard flyadeal?", "Can I receive AlFursan Reward Miles on a booking made before the partnership announcement, for a flight scheduled after the launch date?"]}], "sky": [{"p": "SkyTeam connects millions globally, offering priority services, seamless transfers, and a responsible travel experience."}, {"h": "Travel on SkyTeam Partners"}, {"p": "Indulge in an elevated travel experience with SkyTeam partners and earn Miles that last a lifetime!"}, {"p": "Enjoy exclusive benefits and upgrades such as Reward Tickets and privileged access to a wide network of international lounges, including AlFursan’s next-level luxury."}, {"p": "Fly with SkyTeam, a distinguished global alliance of 19 airlines connecting you to over 1,150 worldwide destinations through more than 14,500 daily flights, serving 730 million passengers annually. Experience travel like never before, where every Mile unlocks a world of rewards."}, {"h": "Aerolineas Argentinas"}, {"p": "The leader in South America and has been a member of the global SkyTeam Alliance since 2012."}, {"h": "navigate_next"}, {"p": "Aeromexico"}, {"p": "A founding member of SkyTeam and is Mexico’s global airline operating 600 scheduled passenger flights per day."}, {"h": "navigate_next"}, {"p": "Air Europa"}, {"p": "A leading Spanish-owned airline among Europe’s modern carriers, offering advanced fleets and excellent service."}, {"h": "navigate_next"}, {"p": "Air France"}, {"p": "A major transport player, promoting and highlighting France throughout the world since 1933"}, {"h": "navigate_next"}, {"p": "China Airlines"}, {"p": "Taiwan’s largest airline, a leading Asian carrier since 1959, based at Taoyuan International Airport."}, {"h": "navigate_next"}, {"p": "China Eastern"}, {"p": "One of China’s three major airlines, operating a modern fleet that is one of the youngest of any major global airline."}, {"h": "navigate_next"}, {"p": "Delta Air Lines"}, {"p": "A founding member of the SkyTeam global alliance and leader in domestic and international travel."}, {"h": "navigate_next"}, {"p": "Garuda Indonesia"}, {"p": "The flagship airline of Indonesia, seamlessly connects more than 60 destinations worldwide."}, {"h": "navigate_next"}, {"p": "KLM"}, {"p": "The world’s oldest airline operating under its original name, pioneers customer focus, efficiency, and sustainability."}, {"h": "navigate_next"}, {"p": "Kenya Airways"}, {"p": "Kenya’s national carrier and top African airline, serving 53+ destinations globally with exceptional service."}, {"h": "navigate_next"}, {"p": "Korean Air"}, {"p": "A founding SkyTeam member, connects 119 destinations with 140 aircraft, based at Seoul’s Incheon Airport."}, {"h": "navigate_next"}, {"p": "Middle East Airlines"}, {"p": "Offers luxurious services on ground and aboard, showcasing Lebanese culture and renowned hospitality."}, {"h": "navigate_next"}, {"p": "SAS"}, {"p": "Scandinavia’s leading airline connects 130+ destinations, focusing on sustainability, care, and responsibility."}, {"h": "navigate_next"}, {"p": "TAROM"}, {"p": "Romanian Air Transport serves 50+ destinations, joined SkyTeam in 2010, and focuses on sustainability and innovation."}, {"h": "navigate_next"}, {"p": "Vietnam Airlines"}, {"p": "Vietnam Airlines operates 70 modern aircraft, blending Vietnamese culture with top service, linking 53 destinations."}, {"h": "navigate_next"}, {"p": "Virgin Atlantic"}, {"p": "Founded in 1984, Virgin Atlantic leads in innovation, sustainability, and customer service, aiming for net zero."}, {"h": "navigate_next"}, {"p": "XiamenAir"}, {"p": "Founded in 1984, Xiamen Airlines operates 150+ modern aircraft, serving global routes and promoting sustainability."}, {"h": "navigate_next"}], "EY": [{"p": "AlFursan members can now enjoy the benefit of earning Reward and Status miles as well as redeeming miles on Etihad Airways. Etihad’s main operational base is in United Arab Emirates, Abu Dhabi International Airport. Etihad operates to several international destinations such as the Middle East, Africa, Europe, Asia, Australia, and North America."}, {"h": "Earning Miles"}, {"p": "First Class"}, {"table": [["Booking Class", "Base Miles Earning Rate"], ["F, A", "275%"]]}, {"h": "Business Class"}, {"li": ["Economy Class", "Classes not eligible for earning AlFursan Miles"]}, {"h": "Miles Redeem Calculator"}, {"h": "Redeem"}, {"li": ["From", "expand_more", "swap_horiz", "Where to?", "keyboard_arrow_down", "Airline", "expand_more", "Tier", "expand_more", "Calculate"]}, {"h": "Terms and Conditions"}, {"li": ["General Terms and Conditions:", "• This partnership starts on the 28th of March 2021.", "• Flights marketed by Etihad and operated by a third-party carrier other than SAUDIA or Etihad airlines will not be eligible for AlFursan reward miles accrual.", "• Charter flights operated by Etihad are not eligible for mileage accrual.", "• The following booking classes are not eligible for mileage accrual: P, S, X, N, I, O.", "• Missing AlFursan miles can be claimed up to six months from the date of travel.", "• Elite benefits are not applicable on this partnership.", "• AlFursan program Terms and Conditions apply."]}, {"h": "More Information:"}, {"h": "Contact us for more information about miles redemption Phone:"}, {"h": "From within Saudi Arabia: 920022222"}, {"p": "From outside Saudi Arabia: +966126861010"}, {"p": "If you wish to redeem your miles on Etihad Airways, kindly contact AlFursan Care Center."}]};
 const AIR_EU = {"F3": "https://www.saudia.com/alfursan-information/partners/other-carriers/flyadeal", "sky": "https://www.saudia.com/earn-and-redeem/program-partners/skyteam-partners", "EY": "https://www.saudia.com/alfursan-information/partners/other-carriers/alfursan-etihad-airways"};
@@ -876,14 +883,14 @@ function register(b){
 const airOrder = [...AIRLINES.filter(a=>a.g==='sky'), ...AIRLINES.filter(a=>a.g==='bilateral'), ...AIRLINES.filter(a=>a.g==='ended')];
 const GROUP_HEX = {sky:0x79B8E4, bilateral:0xD8B260, ended:0xE07A6E};
 {
-  const x0 = -10.3, x1 = 8.6, hz = -8.3;
+  const x0 = -10.7, x1 = 8.8, hz = -8.3;
   airOrder.forEach((a, i) => {
     const hx = x0 + (x1 - x0)*(airOrder.length === 1 ? 0.5 : i/(airOrder.length - 1));
     const sign = a.logo ? {key:a.logo} : (a.g==='ended' ? {text:a.c, strip:'#C9544A'} : {text:a.c, sub:'Skyteam'});
     const m = makeHangar({color:GROUP_HEX[a.g], dim:a.g==='ended', sign});
     m.g.position.set(hx, 0, hz); m.g.rotation.y = 0;
     scene.add(m.g);
-    if (a.g !== 'ended' && (a.logo || i % 3 === 0)){
+    if (a.g !== 'ended' && i % 2 === 0){
       const p = makePlane(); p.scale.setScalar(0.72);
       p.position.set(hx, 0.11, -9.05); p.rotation.y = Math.PI/2; scene.add(p);
     }
@@ -1480,7 +1487,7 @@ if (EN){
   const set = (sel, v) => { const e = document.querySelector(sel); if (e) e.textContent = v; };
   document.title = 'AlFursan Partners City';
   set('.brand h1', 'AlFursan Partners City');
-  set('.brand p', 'The airport in the middle for airline partners · districts around it for commercial partners');
+  set('.brand p', 'The airport on the north edge for airline partners · city districts for commercial partners');
   $('#q').placeholder = 'Search for a partner, e.g. KL · SAB · Rotana'; $('#q').setAttribute('aria-label', 'Search for a partner');
   set('#back', 'Overview'); set('#ptitle', 'The city');
   $('.panel').setAttribute('aria-label', 'Partner details'); $('.stage-wrap').setAttribute('aria-label', 'Interactive partners city');
