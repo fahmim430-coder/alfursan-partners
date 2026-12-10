@@ -1,4 +1,19 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}#tripMarker{position:absolute;z-index:4;transform:translate(-50%,0);width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#1769e0;color:#fff;border:2px solid #e8f0fe;box-shadow:0 3px 14px #000b;pointer-events:none}#tripMarker[hidden]{display:none}@media(max-width:860px){#tripHud{bottom:70px!important;white-space:nowrap;max-width:calc(100% - 24px);overflow:hidden;text-overflow:ellipsis}}#tripHud{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);z-index:6;background:#0C1913EE;border:1px solid var(--line);color:var(--ink);padding:9px 18px;border-radius:999px;font-size:14px;font-weight:600;pointer-events:none;box-shadow:0 8px 30px #0008}#tripHud[hidden]{display:none}
+
+/* The search is a bright map control above the City, with location suggestions. */
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;column-gap:12px;row-gap:12px}
+.top .brand{grid-column:1/-1}.top .search{grid-column:1;grid-row:2;margin:0;width:min(100%,410px);z-index:2}.top .ctrls{grid-column:2;grid-row:2}
+.map-search-field{position:relative;display:flex;align-items:center;min-height:47px;gap:11px;padding:0 13px 0 15px;padding-inline:15px 13px;color:#334155;background:#fff;border-radius:999px;border:1px solid #e1e8f1;box-shadow:0 4px 18px #0005;transition:box-shadow .2s,border-color .2s}
+.map-search-field:focus-within,.map-search-field.routing{border-color:#8ab4f8;box-shadow:0 0 0 3px #4285f44d,0 4px 18px #0005}
+.map-search-icon{flex:none;color:#1769e0;pointer-events:none}.search .map-search-field input{padding:0;min-width:0;border:0;border-radius:0;background:transparent;outline:none;color:#1f2937;font:600 14px var(--body);box-shadow:none;backdrop-filter:none;height:45px}.search .map-search-field input::placeholder{color:#526274;font-weight:500}
+.map-clear{width:30px;height:30px;flex:none;border:0;border-radius:50%;color:#45566c;background:none;cursor:pointer;display:grid;place-items:center;padding:0}.map-clear:hover{background:#edf4ff}.map-clear[hidden]{display:none}
+.search .results{top:calc(100% + 6px);max-height:min(340px,55vh);border-radius:17px;background:#fff;border:1px solid #e3e9f2;box-shadow:0 10px 30px #0005;color:#182438;overscroll-behavior:contain}
+.search .results button{border-bottom:1px solid #edf0f5;gap:10px;padding:8px 11px;min-height:55px;text-align:start;color:inherit;font-family:var(--body)}.search .results button:last-child{border-bottom:0}.search .results button:hover,.search .results button.active{background:#eaf2ff}
+.result-pin{display:grid;place-items:center;width:33px;height:33px;border-radius:50%;background:#e8f0fe;color:#1769e0;flex:none}.result-pin svg{width:18px;height:18px}.result-text{display:grid;min-width:0;gap:2px}.result-text strong{font-size:14px;font-weight:700}.result-text small{font-size:12px;color:#5a687e}.result-text strong,.result-text small{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.result-arrow{margin-inline-start:auto;color:#61728a}html[dir="rtl"] .result-arrow{transform:scaleX(-1)}.map-no-result{padding:15px}
+#tripMarker{z-index:6;width:34px;height:34px}.top{z-index:7}#tripHud{bottom:62px;color:#f4f8ff;border-color:#538ef3;background:#0d2343ee}.hint{display:none}
+@media(max-width:860px){.top{display:flex;align-items:flex-start;gap:9px}.top .search{width:100%;flex-basis:100%}.map-search-field{min-height:43px}.search .map-search-field input{height:41px}.search .results{max-height:min(210px,40svh)}#tripHud{bottom:74px!important}}
+
+</style></head><body>
 <title>مدينة شركاء الفرسان</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -235,8 +250,9 @@ details.offwrap summary:hover{color:var(--ink)}
         </div>
       </div>
       <div class="search">
-        <input type="text" id="q" placeholder="ابحث عن شريك… مثال: KL · ساب · روتانا" autocomplete="off" aria-label="بحث عن شريك">
-        <div class="results" id="results" hidden></div>
+        <div class="map-search-field"><svg class="map-search-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></svg><input type="text" id="q" role="combobox" aria-autocomplete="list" aria-controls="results" aria-expanded="false" placeholder="ابحث عن شريك… مثال: KL · ساب · روتانا" autocomplete="off" aria-label="بحث عن شريك">
+        <button type="button" class="map-clear" id="mapClear" aria-label="مسح البحث" hidden><svg  viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+        <div class="results" id="results" role="listbox" hidden></div>
       </div>
     </div>
     <div class="legend" id="legend">
@@ -1064,7 +1080,7 @@ function focusOn(pos, zoom){
   focus = {fromT: controls.target.clone(), toT: pos.clone(), fromZ: camera.zoom, toZ: zoom, t0: performance.now(), dur: reduce ? 1 : 900};
 }
 function findB(kind, id){ return buildings.find(b => b.kind === kind && b.id === id); }
-function select(kind, id){
+function select(kind, id){ if (trip && (trip.kind !== kind || trip.id !== id)) cancelTrip();
   selected = {kind, id};
   controls.autoRotate = false;
   const b = (kind === 'air' || kind === 'com') ? findB(kind, id) : null;
@@ -1080,11 +1096,12 @@ function select(kind, id){
   }
   renderPanel();
 }
-function goHome(){
+function goHome(){ cancelTrip();
   selected = null; selRing.visible = false; pin.visible = false;
   focusOn(HOME_TARGET, 1);
   if (!reduce) controls.autoRotate = true;
   renderPanel();
+  q.value=''; delete q.dataset.destination; mapClear.hidden=true; showResults(false);
 }
 
 document.querySelectorAll('#legend button').forEach(b => b.addEventListener('click', () => {
@@ -1095,28 +1112,128 @@ document.querySelectorAll('#legend button').forEach(b => b.addEventListener('cli
 const q = $('#q'), results = $('#results');
 let resList = [], resIdx = -1;
 function norm(s){ return String(s||'').toLowerCase().replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/^ال/,''); }
-function doSearch(){
-  const s = norm(q.value.trim());
-  if (!s){ results.hidden = true; resList = []; return; }
-  const air = AIRLINES.filter(a => [a.c,a.ar,a.en,a.city,a.iata].some(x => norm(x).includes(s))).map(a => ({kind:'air', id:a.c, label:`<span class="ltr">${a.c}</span> · ${esc(a.ar)}`, k:a.city}));
-  const com = COMM.map((p, idx) => ({p, idx})).filter(({p}) => [p.n,p.en,p.cat].some(x => norm(x).includes(s))).map(({p, idx}) => ({kind:'com', id:idx, label:esc(p.n)+(p.en?` <span class="ltr" style="color:var(--ink-3);font-size:12px">${esc(p.en)}</span>`:''), k:p.cat||T('أخرى','Other')}));
-  resList = [...air, ...com].slice(0, 9); resIdx = -1;
-  results.innerHTML = resList.length ? resList.map((r,i) => `<button type="button" data-i="${i}">${r.label}<span class="k">${esc(r.k)}</span></button>`).join('')
-    : `<button type="button" disabled>${T('لا نتيجة','No results')}</button>`;
-  results.hidden = false;
+const mapField = q.closest('.map-search-field'), mapClear = $('#mapClear');
+mapClear.setAttribute('aria-label', T('مسح البحث','Clear search'));
+const resultPin = `<svg  viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 10-8 10S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>`;
+const resultArrow = `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>`;
+function showResults(v){
+  results.hidden = !v; q.setAttribute('aria-expanded', String(v));
+  if (!v){ resIdx = -1; q.removeAttribute('aria-activedescendant'); }
 }
-function choose(r){ if (!r) return; results.hidden = true; q.value = ''; select(r.kind, r.id); }
-q.addEventListener('input', doSearch);
+function doSearch(){
+  const raw = q.value.trim(), key = norm(raw);
+  mapClear.hidden = !q.value;
+  if (!key){ showResults(false); resList = []; return; }
+  const rank = xs => Math.min(...xs.filter(Boolean).map(x=>{ const k=norm(x); return k===key?0:k.startsWith(key)?1:k.includes(key)?2:9; }),9);
+  const air = AIRLINES.map(a=>({kind:'air',id:a.c,name:EN?(a.en||a.ar):a.ar,sub:`${a.c} · ${a.city}`,score:rank([a.c,a.ar,a.en,a.city,a.iata])}));
+  const com = COMM.map((p,id)=>({kind:'com',id,name:EN?(p.en||p.n):p.n,sub:EN?(CATEN[p.cat]||p.cat||'Commercial partner'):(p.cat||'شريك تجاري'),score:rank([p.n,p.en,p.cat,CATEN[p.cat],p.code])}));
+  resList = [...air,...com].filter(r=>r.score<9).sort((a,b)=>a.score-b.score).slice(0,8); resIdx=-1;
+  q.removeAttribute('aria-activedescendant');
+  results.innerHTML = resList.length ? resList.map((r,i)=>`<button type="button" role="option" aria-selected="false" tabindex="-1" id="map-suggest-${i}" data-i="${i}"><span class="result-pin">${resultPin}</span><span class="result-text"><strong dir="auto">${esc(r.name)}</strong><small dir="auto">${esc(r.sub)}</small></span><span class="result-arrow">${resultArrow}</span></button>`).join('') : `<div class="map-no-result" role="status">${T('ما لقينا شريك بهذا الاسم','No partners found')}</div>`;
+  showResults(true);
+}
+/* ---------- dispatch: picking a partner highlights its route from the search control and opens details ---------- */
+let trip = null;
+const routeLine = new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshBasicMaterial({color:new THREE.Color(0x3A9BFF).multiplyScalar(1.6), transparent:true, opacity:1, depthTest:true, depthWrite:false}));
+routeLine.visible = false; routeLine.renderOrder = 5; scene.add(routeLine);
+const routeGhost = new THREE.Mesh(routeLine.geometry, new THREE.MeshBasicMaterial({color:new THREE.Color(0x3A9BFF).multiplyScalar(1.6), transparent:true, opacity:.38, depthTest:false, depthWrite:false}));
+routeGhost.visible = false; routeGhost.renderOrder = 6; scene.add(routeGhost);
+function routeDot(r, color, y){ const m = new THREE.Mesh(new THREE.CircleGeometry(r, 32), new THREE.MeshBasicMaterial({color, transparent:true, opacity:.96, depthTest:false, depthWrite:false})); m.rotation.x = -Math.PI/2; m.position.y = y; m.visible = false; m.renderOrder = 7; scene.add(m); return m; }
+const routeStartHalo = routeDot(0.3, 0xffffff, 0.1), routeStartDot = routeDot(0.18, 0x1a73e8, 0.17);
+const routeEndHalo = routeDot(0.3, 0xffffff, 0.1), routeEndDot = routeDot(0.18, 0x1a73e8, 0.17);
+const tripHud = document.createElement('div'); tripHud.id = 'tripHud'; tripHud.hidden = true; tripHud.setAttribute('role','status'); stage.parentNode.appendChild(tripHud);
+const RING_R = (ROAD_IN + ROAD_OUT)/2;
+function groundUnder(el){
+  const rr = el.getBoundingClientRect(), cr = renderer.domElement.getBoundingClientRect();
+  mouse.set(((rr.left+rr.width/2-cr.left)/cr.width)*2-1, -((rr.bottom+32-cr.top)/cr.height)*2+1);
+  ray.setFromCamera(mouse, camera);
+  const v = new THREE.Vector3();
+  return ray.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0,1,0), 0), v) ? v : new THREE.Vector3(7, 0, -7);
+}
+function planRoute(S, T){
+  const ang = p => Math.atan2(-p.z, p.x);
+  const rT = Math.hypot(T.x, T.z), tT = ang(T);
+  let tS = ang(S);
+  const stopR = rT;
+  let d = tT - tS; while (d > Math.PI) d -= 2*Math.PI; while (d < -Math.PI) d += 2*Math.PI;
+  const pts = [S.clone().setY(0.02)];
+  const entry = polar(RING_R, tS, 0.02); if (entry.distanceTo(pts[0]) > 0.05) pts.push(entry);
+  const n = Math.max(2, Math.ceil(Math.abs(d)/0.06));
+  for (let i = 1; i <= n; i++) pts.push(polar(RING_R, tS + d*i/n, 0.02));
+  if (Math.abs(stopR - RING_R) > 0.02){ const m = Math.max(2, Math.ceil(Math.abs(stopR-RING_R)/0.2)); for (let i = 1; i <= m; i++) pts.push(polar(RING_R + (stopR-RING_R)*i/m, tT, 0.02)); }
+  const cum = [0]; for (let i = 1; i < pts.length; i++) cum.push(cum[i-1] + pts[i].distanceTo(pts[i-1]));
+  return {pts, cum, len: cum[cum.length-1]};
+}
+function routeAt(rt, s){
+  s = Math.min(Math.max(s, 0), rt.len);
+  let i = 1; while (i < rt.cum.length-1 && rt.cum[i] < s) i++;
+  const a = rt.pts[i-1], b = rt.pts[i], seg = Math.max(1e-6, rt.cum[i]-rt.cum[i-1]), k = (s-rt.cum[i-1])/seg;
+  return {p: a.clone().lerp(b, k), dir: b.clone().sub(a)};
+}
+function cancelTrip(){ if (!trip) return; mapField.classList.remove('routing'); trip = null; routeLine.visible = false; routeGhost.visible = false; routeStartHalo.visible = routeStartDot.visible = routeEndHalo.visible = routeEndDot.visible = false; tripHud.hidden = true; }
+function driveTo(kind, id, name){
+  cancelTrip();
+  const b = (kind === 'air' || kind === 'com') ? findB(kind, id) : null;
+  if (!b){ select(kind, id); return; }
+  if (!b.group.visible){
+    groupsOn.flagOnly = false; groupsOn[kind === 'air' ? b.data.g : 'commercial'] = true;
+    document.querySelectorAll('#legend button').forEach(btn => btn.setAttribute('aria-pressed', String(groupsOn[btn.dataset.g]))); applyGroups();
+  }
+  select(kind, id);
+  if (reduce) return;
+  const T = new THREE.Vector3(); b.group.getWorldPosition(T);
+  const S = groundUnder(mapField); S.y = 0.02;
+  let rS = Math.hypot(S.x, S.z), tS = Math.atan2(-S.z, S.x);
+  rS = Math.min(Math.max(rS, RING_R + 0.3), 6.6);
+  { const v = new THREE.Vector3().subVectors(controls.target, camera.position);
+    const tAway = Math.atan2(-v.z, v.x);
+    let dd = tS - tAway; while (dd > Math.PI) dd -= 2*Math.PI; while (dd < -Math.PI) dd += 2*Math.PI;
+    if (Math.abs(dd) < 0.5) tS = tAway + (dd >= 0 ? 0.75 : -0.75); }
+  S.set(rS*Math.cos(tS), 0.02, -rS*Math.sin(tS));
+  const rt = planRoute(S, T);
+  routeStartHalo.position.set(S.x, 0.1, S.z); routeStartDot.position.set(S.x, 0.17, S.z);
+  routeStartHalo.visible = routeStartDot.visible = true;
+  routeEndHalo.position.set(T.x, 0.1, T.z); routeEndDot.position.set(T.x, 0.17, T.z);
+  routeEndHalo.visible = routeEndDot.visible = false;
+  routeLine.geometry.dispose(); routeLine.geometry = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(rt.pts.filter((p,i) => i % 2 === 0 || i === rt.pts.length-1).map(p => p.clone().setY(0.16))), 160, 0.075, 7, false);
+  if (routeLine.geometry.index) routeLine.geometry.setDrawRange(0, 0);
+  routeLine.visible = true;
+  routeGhost.geometry = routeLine.geometry; routeGhost.visible = true;
+  mapField.classList.add('routing');
+  trip = {rt, kind, id, s: 0, v: rt.len/1.15, done: false, lastFrame: performance.now()};
+}
+function tickTrip(){
+  if (!trip || trip.done) return;
+  const now = performance.now(), dt = Math.min(.3,(now-trip.lastFrame)/1000); trip.lastFrame = now;
+  trip.s += trip.v*dt;
+  const k = Math.min(1, trip.rt.len ? trip.s/trip.rt.len : 1);
+  const idx = routeLine.geometry.index;
+  if (idx) routeLine.geometry.setDrawRange(0, Math.floor(idx.count*k));
+  if (k >= 1){ trip.done = true; mapField.classList.remove('routing'); routeEndHalo.visible = routeEndDot.visible = true; }
+}
+function choose(r){
+  if (!r) return;
+  showResults(false); q.value = r.name; q.dataset.destination = r.name; mapClear.hidden = false; q.blur(); driveTo(r.kind, r.id, r.name);
+}
+q.addEventListener('input', ()=>{ delete q.dataset.destination; doSearch(); });
+q.addEventListener('focus', ()=>{ if (q.dataset.destination === q.value) q.select(); else if (q.value) doSearch(); });
+mapClear.addEventListener('click', ()=>{ q.value=''; delete q.dataset.destination; doSearch(); goHome(); q.focus(); });
 q.addEventListener('keydown', e => {
-  if (e.key === 'ArrowDown' || e.key === 'ArrowUp'){ e.preventDefault(); if (!resList.length) return; resIdx = (resIdx + (e.key==='ArrowDown'?1:-1) + resList.length) % resList.length; results.querySelectorAll('button').forEach((b,i)=>b.classList.toggle('active', i===resIdx)); }
-  else if (e.key === 'Enter'){ choose(resList[resIdx >= 0 ? resIdx : 0]); }
-  else if (e.key === 'Escape'){ results.hidden = true; q.blur(); }
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp'){
+    e.preventDefault(); if (results.hidden) doSearch(); if (!resList.length) return;
+    const d=e.key==='ArrowDown'?1:-1;
+    resIdx=resIdx<0?(d>0?0:resList.length-1):(resIdx+d+resList.length)%resList.length;
+    results.querySelectorAll('button').forEach((b,i)=>{ b.classList.toggle('active', i===resIdx); b.setAttribute('aria-selected',String(i===resIdx)); });
+    const active=results.querySelector('#map-suggest-'+resIdx); q.setAttribute('aria-activedescendant',active.id); active.scrollIntoView({block:'nearest'});
+  } else if (e.key === 'Enter' && !results.hidden){ e.preventDefault(); choose(resList[resIdx>=0?resIdx:0]); }
+  else if (e.key === 'Escape'){ e.stopPropagation(); showResults(false); q.blur(); }
+  else if (e.key === 'Tab'){ showResults(false); }
 });
 results.addEventListener('click', e => { const b = e.target.closest('button[data-i]'); if (b) choose(resList[+b.dataset.i]); });
-document.addEventListener('click', e => { if (!e.target.closest('.search')) results.hidden = true; });
+document.addEventListener('click', e => { if (!e.target.closest('.search')) showResults(false); });
 document.addEventListener('keydown', e => {
   if (e.key === '/' && document.activeElement !== q){ e.preventDefault(); q.focus(); }
-  if (e.key === 'Escape' && selected && document.activeElement !== q) goHome();
+  if (e.key === 'Escape' && (selected || trip) && document.activeElement !== q) goHome();
 });
 
 /* ================= PANEL ================= */
@@ -1309,7 +1426,9 @@ function loop(){
     camera.zoom = focus.fromZ + (focus.toZ - focus.fromZ)*e; camera.updateProjectionMatrix();
     if (k >= 1) focus = null;
   }
+  tickTrip();
   controls.update();
+  camera.updateMatrixWorld();
 
   if (!reduce){
     cars.forEach(c => { c.t += c.v*dt*c.dir; c.g.position.copy(polar(c.r, c.t, 0.012)); c.g.rotation.y = c.t + (c.dir > 0 ? Math.PI/2 : -Math.PI/2); });
