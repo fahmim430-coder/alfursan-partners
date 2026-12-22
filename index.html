@@ -652,8 +652,10 @@ function liveHTML(l){
   if(!a.length)return '<p class="of-empty">'+t.none+'</p>';
   return '<div class="of-grid">'+a.map(function(o){
     var it=(window.PD&&PD.items[o.i]),lg=it&&typeof logo==='function'?'<span class="of-lg">'+logo(it)+'</span>':'';
-    return '<article class="of-card">'+lg+'<div class="of-ct"><b>'+esc(o.n)+'</b><span dir="ltr">'+esc(o.w)+'</span><small>'+t.until+' <time dir="ltr">'+o.e.split('-').reverse().join('/')+'</time></small></div>'+
-    '<details><summary>'+t.terms+'</summary><ul dir="ltr">'+o.t.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>'+(o.u?'<a href="'+esc(o.u)+'" target="_blank" rel="noopener">'+t.src+' ↗</a>':'')+'</details></article>'}).join('')+'</div>';
+    var loc=o.loc&&o.loc[l],dir=loc&&l==='ar'?'rtl':'ltr';
+    var badge=loc?'<span class="of-date" dir="'+dir+'">'+esc(loc.b)+'</span>':t.until+' <time dir="ltr">'+o.e.split('-').reverse().join('/')+'</time>';
+    return '<article class="of-card">'+lg+'<div class="of-ct"><b>'+esc(o.n)+'</b><span dir="'+dir+'">'+esc(loc?loc.w:o.w)+'</span><small>'+badge+'</small></div>'+
+    '<details><summary>'+t.terms+'</summary><ul dir="'+dir+'">'+(loc?loc.t:o.t).map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>'+((loc&&o.s||o.u)?'<a href="'+esc(loc&&o.s||o.u)+'" target="_blank" rel="noopener">'+t.src+' ↗</a>':'')+'</details></article>'}).join('')+'</div>';
 }
 function mOK(m,t){return m<0||+t.slice(5,7)-1===m}
 function pOK(p,x){return p==='*'||(p===''?x==='':x===p)}
