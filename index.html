@@ -651,7 +651,7 @@ function liveHTML(l){
   var t=X[l],d=today(),a=(window.OFL||[]).filter(function(o){return o.e>=d}).sort(function(x,y){return x.e<y.e?-1:1});
   if(!a.length)return '<p class="of-empty">'+t.none+'</p>';
   return '<div class="of-grid">'+a.map(function(o){
-    var it=(window.PD&&PD.items[o.i]),lg=it&&typeof logo==='function'?'<span class="of-lg">'+logo(it)+'</span>':'';
+    var it=(window.PD&&PD.items.find(function(d){return d.i===o.i})),lg=it&&typeof logo==='function'?'<span class="of-lg">'+logo(it)+'</span>':'';
     var loc=o.loc&&o.loc[l],dir=loc&&l==='ar'?'rtl':'ltr';
     var badge=loc?'<span class="of-date" dir="'+dir+'">'+esc(loc.b)+'</span>':t.until+' <time dir="ltr">'+o.e.split('-').reverse().join('/')+'</time>';
     return '<article class="of-card">'+lg+'<div class="of-ct"><b>'+esc(o.n)+'</b><span dir="'+dir+'">'+esc(loc?loc.w:o.w)+'</span><small>'+badge+'</small></div>'+
